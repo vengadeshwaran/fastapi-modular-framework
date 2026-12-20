@@ -1,0 +1,54 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+...................................sss.................................. [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+.................................................s...................... [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+F
+=================================== FAILURES ===================================
+___________ test_make_crud_imports_and_notes_use_the_project_package ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-17/test_make_crud_imports_and_not0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785b39740d70>
+
+    def test_make_crud_imports_and_notes_use_the_project_package(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        project = generate(tmp_path, "Blog-Api", ["auth"])
+        monkeypatch.chdir(project)
+        result = invoke("make:crud", "Order")
+        assert result.exit_code == 0, result.output
+        files = {
+            "blog_api/models/order.py", "blog_api/schemas/order.py", "blog_api/repositories/order_repository.py",
+            "blog_api/services/order_service.py", "blog_api/controllers/order_controller.py", "blog_api/api/routes/orders.py",
+        }
+        for relative in files:
+            assert (project / relative).is_file(), relative
+            source = (project / relative).read_text()
+            compile(source, relative, "exec")
+            assert not any(f"{word} {OLD}" in source for word in ("from", "import")), relative
+        assert "blog_api/api/router.py" in result.output and "from blog_api.api.routes.orders import" in result.output
+>       assert "blog_api/models/__init__.py" in result.output
+E       AssertionError: assert 'blog_api/models/__init__.py' in 'Creating CRUD module: Order\n\n[OK] Model created\n     blog_api/models/order.py\n[OK] Schema created\n     blog_api/...om blog_api.api.routes.orders import router as orders_router\n  app.include_router(orders_router, prefix=api_prefix)\n'
+E        +  where 'Creating CRUD module: Order\n\n[OK] Model created\n     blog_api/models/order.py\n[OK] Schema created\n     blog_api/...om blog_api.api.routes.orders import router as orders_router\n  app.include_router(orders_router, prefix=api_prefix)\n' = <Result okay>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_project_layout.py:195: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_project_layout.py::test_make_crud_imports_and_notes_use_the_project_package
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1580 passed, 4 skipped in 108.52s (0:01:48)
+FSDONE

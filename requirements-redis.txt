@@ -1,0 +1,3 @@
+# Optional: only needed when CACHE_DRIVER=redis
+-r requirements.txt
+redis>=5.0.0,<8.0.0

@@ -1,0 +1,54 @@
+# Phase 3.3 tests BEFORE implementation (expected failures: missing functionality)
+=========================== short test summary info ============================
+ERROR tests/test_phase33_skeleton.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.36s
+=========================== short test summary info ============================
+ERROR tests/test_phase33_preflight.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+
+tests/test_phase33_generation.py:267: AssertionError
+____________________ test_e2_secrets_never_appear_in_output ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-2/test_e2_secrets_never_appear_i0')
+
+    def test_e2_secrets_never_appear_in_output(tmp_path: Path) -> None:
+        root, package = generate_project(tmp_path / "p")
+        url = "postgresql+psycopg://appuser:SENTINELpw9@127.0.0.1:1/appdb"  # port 1: nothing listens; never the developer's server
+        add_model(root, package)
+        done = cli(root, "make:migration", "create_posts", db=url)
+        assert done.returncode != 0
+        assert "SENTINELpw9" not in out(done) and "appuser" not in out(done) and str(tmp_path) not in out(done)
+        empty = cli(root, "make:migration", "just_a_note", "--empty", db=url)
+>       assert empty.returncode == 0 and "SENTINELpw9" not in out(empty)
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/venv/bin/python', '-c', 'fro...ified. Application-owned migrations are not supported for installed projects yet (see docs/migration-packaging.md).\n").returncode
+
+tests/test_phase33_generation.py:366: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase33_generation.py::test_m2_make_model_appends_its_import_only_with_the_marker
+FAILED tests/test_phase33_generation.py::test_i1_first_make_migration_initialises_an_existing_project
+FAILED tests/test_phase33_generation.py::test_g2_empty_works_offline_and_in_an_uninitialised_project
+FAILED tests/test_phase33_generation.py::test_f1_a_foreign_migrations_directory_blocks_make_migration
+FAILED tests/test_phase33_generation.py::test_f5_configured_but_missing_is_an_error_not_a_reinitialisation
+FAILED tests/test_phase33_generation.py::test_l9_failed_autogenerate_leaves_no_revision_and_no_skeleton
+FAILED tests/test_phase33_generation.py::test_i8_a_failure_after_initialisation_restores_the_original_project
+FAILED tests/test_phase33_generation.py::test_g3_g4_g8_g9_naming_and_duplicates
+FAILED tests/test_phase33_generation.py::test_g6_revision_id_collisions_are_retried
+FAILED tests/test_phase33_generation.py::test_o10_o11_o12_guards - assert (1 ...
+FAILED tests/test_phase33_generation.py::test_e2_secrets_never_appear_in_output
+ERROR tests/test_phase33_generation.py::test_m1_models_are_discovered_without_a_manual_import
+ERROR tests/test_phase33_generation.py::test_m4_nested_model_packages_are_discovered
+ERROR tests/test_phase33_generation.py::test_m6_a_broken_model_module_is_reported_by_name_without_traceback
+ERROR tests/test_phase33_generation.py::test_m9_m10_duplicate_registration_is_actionable
+ERROR tests/test_phase33_generation.py::test_m11_a_project_model_named_like_a_framework_table_is_rejected
+ERROR tests/test_phase33_generation.py::test_m13_make_crud_has_no_migration_side_effects
+ERROR tests/test_phase33_generation.py::test_o1_fk_to_users_stamps_the_framework_requirement
+ERROR tests/test_phase33_generation.py::test_o2_fk_to_roles_requires_0004 - A...
+ERROR tests/test_phase33_generation.py::test_o3_o4_foreign_key_contract_is_enforced_before_writing
+ERROR tests/test_phase33_generation.py::test_o5_framework_unknown_and_version_tables_are_invisible
+ERROR tests/test_phase33_generation.py::test_o6_o8_removed_models_never_produce_a_drop_table
+ERROR tests/test_phase33_generation.py::test_o7_column_changes_only_for_owned_tables
+ERROR tests/test_phase33_generation.py::test_g10_g11_existing_project_tables_without_history_are_refused
+11 failed, 8 passed, 13 errors in 11.31s

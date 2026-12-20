@@ -1,0 +1,4 @@
+# Optional: only needed when SCHEDULER_ENABLED=true (cron expression parsing).
+# For SCHEDULER_LOCK_DRIVER=redis also install requirements-redis.txt.
+-r requirements.txt
+cronsim>=2.5,<3.0

@@ -1,0 +1,32 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing cache
+.pytest_cache/
+
+# IDE, editor & agent temporary files
+.vscode/
+.idea/
+.github/modernize/
+*.swp
+*.swo
+*~
+*.zip
+.DS_Store
+
+# File storage (uploaded files and the public link)
+storage/app/*
+!storage/app/.gitkeep
+public/storage

@@ -1,0 +1,6 @@
+# Optional: only needed for e-mail templates (NOTIFICATIONS_ENABLED=true with Jinja2 templates).
+# The database channel and plain SMTP mail need nothing beyond requirements.txt.
+# For PUSH_DRIVER=fcm also install firebase-admin (kept out on purpose; it is large):
+#   pip install "firebase-admin>=6,<8"
+-r requirements.txt
+jinja2>=3.1,<4.0

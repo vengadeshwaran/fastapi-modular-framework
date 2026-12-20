@@ -1,0 +1,13 @@
+OK  library/postgres:16-bookworm index sha256:13549a9e842d
+OK  library/postgres:16-bookworm amd64 sha256:da65aeb3d041
+OK  library/postgres:16-bookworm arm64 sha256:5ed4c76b6cf3
+OK  library/postgres:15-bookworm index sha256:d779f60c7ab0
+OK  library/postgres:15-bookworm amd64 sha256:345221c76319
+OK  library/postgres:15-bookworm arm64 sha256:9dd1680c1b26
+OK  library/postgres:18-bookworm index sha256:d010eedf02d9
+OK  library/postgres:18-bookworm amd64 sha256:6cac465fdb2d
+OK  library/postgres:18-bookworm arm64 sha256:cbf115aa75eb
+OK  library/debian:bookworm-slim index sha256:8fc23199a669
+OK  library/debian:bookworm-slim amd64 sha256:89752e4ca018
+OK  library/debian:bookworm-slim arm64 sha256:898b9f95fe67
+failures: 0

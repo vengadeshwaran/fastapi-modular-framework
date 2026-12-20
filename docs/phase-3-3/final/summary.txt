@@ -1,0 +1,8 @@
+phase33 exit 0
+g7 exit 0
+full exit 0
+compileall exit 0
+build exit 0
+twine exit 0
+verify_packaging exit 0
+DONE

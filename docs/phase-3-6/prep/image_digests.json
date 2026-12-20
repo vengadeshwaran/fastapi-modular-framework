@@ -1,0 +1,38 @@
+[
+  {
+    "image": "library/postgres:16-bookworm",
+    "index_digest": "sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "platforms": {
+      "amd64": "sha256:da65aeb3d0418e47f1939a325595e6d33d2679bba09a8b52dbca501ce9f705f6",
+      "arm64": "sha256:5ed4c76b6cf3d3e56b8f2472a25d1313f73cf4465ec22ddb0cc1033264cadacd"
+    }
+  },
+  {
+    "image": "library/postgres:15-bookworm",
+    "index_digest": "sha256:d779f60c7ab018259d986f11f14f5ab741e76f94d2d8781019d1b946bb4bd4f7",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "platforms": {
+      "amd64": "sha256:345221c76319d9ebc9a11196356e7d51a19b76d26ad102be2d2258c612eed3e9",
+      "arm64": "sha256:9dd1680c1b268dee1c6134a61a42f4b65d2a1178345c216f6cfc8338284bbaf5"
+    }
+  },
+  {
+    "image": "library/postgres:18-bookworm",
+    "index_digest": "sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "platforms": {
+      "amd64": "sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774",
+      "arm64": "sha256:cbf115aa75eb3255271dab09143a60428d152d27c182fff6c299c0425dbae7ec"
+    }
+  },
+  {
+    "image": "library/debian:bookworm-slim",
+    "index_digest": "sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "platforms": {
+      "amd64": "sha256:89752e4ca018819124905ecbc6990f385c0e2aab3b7cf7ccb104d7ad3fc5ab5b",
+      "arm64": "sha256:898b9f95fe67a02cfcc6bf94ad4876c4294e434edc9052e858cb430c2af40ec5"
+    }
+  }
+]

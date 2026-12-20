@@ -1,0 +1,7 @@
+src/fastapi_modular_framework/notifications/migrations/0007_create_notifications_table.py: OK
+src/fastapi_modular_framework/queue/migrations/0005_create_queue_tables.py: OK
+src/fastapi_modular_framework/scheduler/migrations/0006_create_scheduler_tables.py: OK
+src/fastapi_modular_framework/migrations/versions/0001_create_users_table.py: OK
+src/fastapi_modular_framework/migrations/versions/0002_rename_password_to_password_hash.py: OK
+src/fastapi_modular_framework/migrations/versions/0003_hash_existing_plaintext_passwords.py: OK
+src/fastapi_modular_framework/migrations/versions/0004_add_rbac_and_refresh_tokens.py: OK

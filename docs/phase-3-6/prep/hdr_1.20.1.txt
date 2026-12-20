@@ -1,0 +1,23 @@
+HTTP/2 200 
+server: GitHub.com
+content-type: application/gzip
+last-modified: Tue, 15 Dec 2026 12:33:54 GMT
+access-control-allow-origin: *
+etag: "6b2133b2-9bf7c"
+expires: Sat, 19 Dec 2026 14:25:52 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: 1B6A:97C66:70604:92F3E:6B269198
+x-github-edge-region: uaenorth
+accept-ranges: bytes
+age: 0
+date: Sat, 19 Dec 2026 14:15:52 GMT
+via: 1.1 varnish
+x-served-by: cache-dxb1470033-DXB
+x-cache: MISS
+x-cache-hits: 0
+x-timer: S1797689752.383655,VS0,VE224
+vary: Accept-Encoding
+x-fastly-request-id: 51da825653aa138425af7e8a8e31233d469be347
+content-length: 638844
+

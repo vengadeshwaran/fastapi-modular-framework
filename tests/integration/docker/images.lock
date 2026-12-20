@@ -1,0 +1,14 @@
+# Pinned inputs for the integration gate (resolved and verified 2026-12-19; evidence in docs/phase-3-6/prep/).
+# Image references use the multi-platform INDEX digest (resolves to the host architecture). Per-architecture digests are in docs/phase-3-6/prep/image_digests.json.
+# Nothing has been pulled or built from these pins yet; the owner reviews them first.
+POSTGRES_IMAGE = postgres:16-bookworm@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa      # primary
+POSTGRES_IMAGE_15 = postgres:15-bookworm@sha256:d779f60c7ab018259d986f11f14f5ab741e76f94d2d8781019d1b946bb4bd4f7   # secondary
+POSTGRES_IMAGE_18 = postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0   # secondary
+PGBOUNCER_BASE_IMAGE = debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+# PgBouncer source: https://www.pgbouncer.org/downloads/files/<version>/pgbouncer-<version>.tar.gz (SHA-256 equals the published .sha256 file)
+PGBOUNCER_VERSION = 1.26.2             # primary
+PGBOUNCER_SHA256 = bc3c7241160cda1648d34a89bea317b2a0be5db0a276b4232b4a880d603956d7
+PGBOUNCER_CONTROL_VERSION = 1.20.1     # negative control (no protocol-level prepared statements)
+PGBOUNCER_CONTROL_SHA256 = 24992cf557d73426d7048698dffc7b019e6364d4d8757ae2cf5e2471286a2088
+PGBOUNCER_POOL_SIZE = 2
+PGBOUNCER_MAX_PREPARED = 100

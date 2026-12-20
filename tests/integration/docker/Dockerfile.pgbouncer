@@ -1,0 +1,16 @@
+# PgBouncer built from a checksum-pinned upstream source tarball (no third-party image). Build args come from images.lock.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG PGBOUNCER_VERSION
+ARG PGBOUNCER_SHA256
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential ca-certificates curl libevent-dev libssl-dev pkg-config \
+ && curl -fsSL -o /tmp/pgbouncer.tar.gz "https://www.pgbouncer.org/downloads/files/${PGBOUNCER_VERSION}/pgbouncer-${PGBOUNCER_VERSION}.tar.gz" \
+ && echo "${PGBOUNCER_SHA256}  /tmp/pgbouncer.tar.gz" | sha256sum -c - \
+ && tar -xzf /tmp/pgbouncer.tar.gz -C /tmp && cd /tmp/pgbouncer-${PGBOUNCER_VERSION} \
+ && ./configure --prefix=/usr/local --without-cares && make -j"$(nproc)" pgbouncer && install -m 0755 pgbouncer /usr/local/bin/pgbouncer \
+ && apt-get purge -y build-essential curl pkg-config && apt-get autoremove -y && apt-get install -y --no-install-recommends libevent-2.1-7 libssl3 \
+ && rm -rf /var/lib/apt/lists/* /tmp/pgbouncer* \
+ && useradd --system --no-create-home pgbouncer
+USER pgbouncer
+# Config and user list arrive through the environment (never baked into the image) and are written to /tmp (tmpfs-like, container-local).
+ENTRYPOINT ["sh", "-c", "umask 077; printf %s \"$FMF_PGB_USERLIST_B64\" | base64 -d > /tmp/userlist.txt; printf %s \"$FMF_PGB_INI_B64\" | base64 -d > /tmp/pgbouncer.ini; unset FMF_PGB_USERLIST_B64 FMF_PGB_INI_B64; exec pgbouncer /tmp/pgbouncer.ini"]

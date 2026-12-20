@@ -1,0 +1,1210 @@
+FF..FF...FFF............FFF.F.....................F.....F...F..FFFFFFFFF [ 61%]
+F.F..FFFFFFFFFF.FFFFFFFF.FFFFFFFFFFFFFFFFFF..                            [100%]
+=================================== FAILURES ===================================
+__________ test_cl1_cl2_commands_are_thin_and_share_one_scope_parser ___________
+
+    def test_cl1_cl2_commands_are_thin_and_share_one_scope_parser() -> None:
+        for name in ("migrate", "rollback", "migrate_reset", "migration_status", "migration_history"):
+            text = (SRC / "cli" / "commands" / f"{name}.py").read_text()
+            assert "import alembic" not in text and "from alembic" not in text, name
+            assert "command.upgrade" not in text and "command.downgrade" not in text, name
+            assert 'if scope not in' not in text, name  # no hand-written validation: the shared parser owns it
+>           assert "scope_option" in text, name
+E           AssertionError: migrate
+E           assert 'scope_option' in '"""migrate - apply pending Alembic migrations (framework first, then the project\'s own)."""\n\nimport typer\n\nfrom ...\n\nSPEC = CommandSpec(\n    name="migrate",\n    callback=migrate,\n    help="Run pending database migrations.",\n)\n'
+
+tests/test_phase34_cli.py:28: AssertionError
+________ test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl3_an_unknown_scope_is_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a9a95b0>
+command = 'migrate'
+
+    @pytest.mark.parametrize("command", COMMANDS)
+    def test_cl3_an_unknown_scope_is_exit_2_for_every_command(tmp_path, monkeypatch, command) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, command, "--scope", "everything", "--yes") if command in ("rollback", "migrate:reset") else invoke(root, monkeypatch, command, "--scope", "everything")
+>       assert done.exit_code == 2 and database_bytes(url) == before
+E       assert (1 == 2)
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:36: AssertionError
+____ test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate:status] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl3_an_unknown_scope_is_e3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a558e20>
+command = 'migrate:status'
+
+    @pytest.mark.parametrize("command", COMMANDS)
+    def test_cl3_an_unknown_scope_is_exit_2_for_every_command(tmp_path, monkeypatch, command) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, command, "--scope", "everything", "--yes") if command in ("rollback", "migrate:reset") else invoke(root, monkeypatch, command, "--scope", "everything")
+>       assert done.exit_code == 2 and database_bytes(url) == before
+E       assert (1 == 2)
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:36: AssertionError
+____ test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate:history] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl3_an_unknown_scope_is_e4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a55bce0>
+command = 'migrate:history'
+
+    @pytest.mark.parametrize("command", COMMANDS)
+    def test_cl3_an_unknown_scope_is_exit_2_for_every_command(tmp_path, monkeypatch, command) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, command, "--scope", "everything", "--yes") if command in ("rollback", "migrate:reset") else invoke(root, monkeypatch, command, "--scope", "everything")
+>       assert done.exit_code == 2 and database_bytes(url) == before
+E       assert (1 == 2)
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:36: AssertionError
+__________________ test_cl7_json_for_status_and_history_only ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl7_json_for_status_and_h0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a47aa80>
+
+    def test_cl7_json_for_status_and_history_only(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        status = invoke(root, monkeypatch, "migrate:status", "--json")
+>       data = json.loads(status.output)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7b908ede4ec0>
+s = "Usage: manage.py migrate:status [OPTIONS]\nTry 'manage.py migrate:status --help' for help.\n\nError: No such option: --json (Possible options: --scope)\n"
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib/python3.14/json/decoder.py:363: JSONDecodeError
+_________ test_cl7_json_without_a_project_scope_has_the_framework_only _________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl7_json_without_a_projec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908ae1eeb0>
+
+    def test_cl7_json_without_a_project_scope_has_the_framework_only(tmp_path, monkeypatch) -> None:
+        use_database(monkeypatch, f"sqlite:///{tmp_path / 'db.sqlite'}")
+        (tmp_path / "manage.py").write_text("")
+>       data = json.loads(invoke(tmp_path, monkeypatch, "migrate:status", "--json").output)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/json/__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7b908ede4ec0>
+s = "Usage: manage.py migrate:status [OPTIONS]\nTry 'manage.py migrate:status --help' for help.\n\nError: No such option: --json (Possible options: --scope)\n"
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/lib/python3.14/json/decoder.py:363: JSONDecodeError
+___________________ test_cl8_help_documents_the_new_options ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_cl8_help_documents_the_ne0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a7a83d0>
+
+    def test_cl8_help_documents_the_new_options(tmp_path, monkeypatch) -> None:
+        (tmp_path / "manage.py").write_text("")
+        text = invoke(tmp_path, monkeypatch, "rollback", "--help").output
+        for word in ("--scope", "--to", "--confirm-revision", "--steps", "production"):
+>           assert word in text, word
+E           AssertionError: --scope
+E           assert '--scope' in 'Usage: manage.py rollback [OPTIONS]\n\n  Roll back the last migration (asks for confirmation).\n\nOptions:\n  --steps...: 1; x>=1]\n  -y, --yes            Skip the confirmation prompt.\n  --help               Show this message and exit.\n'
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_cli.py:97: AssertionError
+_______________________ test_x10_partial_failure_report ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_x10_partial_failure_repor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a2069e0>
+
+    def test_x10_partial_failure_report(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        bad = revision_source("p0001", None, 'raise RuntimeError("boom password=hunter2")', "pass")
+        root = project_with(tmp_path, {"0001_bad.py": bad})
+        with pytest.raises(MigrationError) as caught:
+            migrations.run_migrate(root, "all")
+        text = str(caught.value)
+>       assert "Framework" in text and "applied" in text and "FAILED" in text and "migrate --scope project" in text
+E       assert ('Framework' in "Migration failed: RuntimeError: boom password=[REDACTED]\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'.")
+
+tests/test_phase34_execution.py:108: AssertionError
+________ test_x11_a_failing_framework_step_means_the_project_is_not_run ________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_x11_a_failing_framework_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089e8e580>
+
+    def test_x11_a_failing_framework_step_means_the_project_is_not_run(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        framework = framework_with_0008(tmp_path, body='raise RuntimeError("fw boom")')
+        root = project_with(tmp_path, {"0001_posts.py": create_table_revision("p0001", None, "posts")})
+        migrations.run_migrate(root, "framework")
+        with pytest.raises(MigrationError) as caught:
+            migrations.run_migrate(root, "all", framework=framework)
+>       assert "Not run" in str(caught.value) and "project" in str(caught.value).lower()
+E       AssertionError: assert ('Not run' in 'Migration failed: RuntimeError: fw boom')
+E        +  where 'Migration failed: RuntimeError: fw boom' = str(MigrationError('Migration failed: RuntimeError: fw boom'))
+E        +    where MigrationError('Migration failed: RuntimeError: fw boom') = <ExceptionInfo MigrationError('Migration failed: RuntimeError: fw boom') tblen=4>.value
+
+tests/test_phase34_execution.py:119: AssertionError
+_____________ test_x12_the_reported_state_equals_the_reread_state ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_x12_the_reported_state_eq0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089f2e970>
+
+    def test_x12_the_reported_state_equals_the_reread_state(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        revisions = {
+            "0001_a.py": create_table_revision("p0001", None, "posts"),
+            "0002_b.py": revision_source("p0002", "p0001", 'op.create_table("notes", sa.Column("id", sa.Integer(), primary_key=True))\n    raise RuntimeError("mid")', "pass"),
+        }
+        root = project_with(tmp_path, revisions)
+        with pytest.raises(MigrationError) as caught:
+            migrations.run_migrate(root, "all")
+        actual = project_row(url)  # whatever this backend left behind: characterised, not assumed
+>       assert (f"current: {actual[0]}" if actual else "current: base") in str(caught.value)
+E       assert 'current: p0001' in "Migration failed: RuntimeError: mid\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'."
+E        +  where "Migration failed: RuntimeError: mid\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'." = str(MigrationError("Migration failed: RuntimeError: mid\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'."))
+E        +    where MigrationError("Migration failed: RuntimeError: mid\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'.") = <ExceptionInfo MigrationError("Migration failed: RuntimeError: mid\nThe framework migrations were already applied and stay applied; fix the project migration and run 'python manage.py migrate --scope project'.") tblen=2>.value
+
+tests/test_phase34_execution.py:133: AssertionError
+_________________ test_x15_x16_invalid_scopes_are_usage_errors _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_x15_x16_invalid_scopes_ar0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90894d1b70>
+
+    def test_x15_x16_invalid_scopes_are_usage_errors(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        root = project_with(tmp_path, {"0001_posts.py": create_table_revision("p0001", None, "posts")})
+        with Recorder() as rec:
+            bad = invoke(root, monkeypatch, "migrate", "--scope", "everything")
+>       assert bad.exit_code == 2 and "all" in bad.output and "framework" in bad.output and "project" in bad.output and rec.statements == []
+E       assert (1 == 2)
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_execution.py:151: AssertionError
+_ test_x19_a_second_application_creating_the_same_table_is_refused_before_ddl __
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_x19_a_second_application_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90887d27b0>
+
+    def test_x19_a_second_application_creating_the_same_table_is_refused_before_ddl(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        blog = write_project(tmp_path / "blog", package="blogapp", version_table="alembic_version_blogapp")
+        shop = write_project(tmp_path / "shop", package="shopapp", version_table="alembic_version_shopapp")
+        (blog / "migrations" / "versions" / "0001_x.py").write_text(create_table_revision("b0001", None, "items"))
+        (shop / "migrations" / "versions" / "0001_x.py").write_text(create_table_revision("s0001", None, "items"))
+        migrations.run_migrate(blog, "all")
+        before = database_bytes(url)
+>       with Recorder() as rec, pytest.raises(MigrationError, match="items") as caught:
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'items'
+E         Actual message: 'Migration failed: OperationalError (OperationalError)'
+
+tests/test_phase34_execution.py:195: AssertionError
+___________ test_lk6_a_lock_timeout_is_reported_without_driver_text ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_lk6_a_lock_timeout_is_rep0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908811ef90>
+
+    def test_lk6_a_lock_timeout_is_reported_without_driver_text(tmp_path, monkeypatch) -> None:
+        url = new_db(tmp_path, monkeypatch)
+        root = project_with(tmp_path, {"0001_posts.py": create_table_revision("p0001", None, "posts")})
+        migrations.run_migrate(root, "framework")
+    
+        def timeout(connection, **kwargs):
+            raise runtime.MigrationLockTimeoutError("Another migration is running against this database and did not finish within 1 seconds (MIGRATION_LOCK_TIMEOUT). Nothing was changed.")
+    
+        monkeypatch.setattr(runtime, "acquire_migration_lock", timeout)
+        done = invoke(root, monkeypatch, "migrate")
+        assert done.exit_code == 1 and "MIGRATION_LOCK_TIMEOUT" in done.output and "Nothing was changed" in done.output
+>       assert "Framework" in done.output and "Project" in done.output
+E       AssertionError: assert ('Framework' in 'Project migrations:\nRunning 1 pending migration(s):\n  → p0001  posts\n✖ Another migration is running against this database and did not finish within 1 seconds (MIGRATION_LOCK_TIMEOUT). Nothing was changed.\n')
+E        +  where 'Project migrations:\nRunning 1 pending migration(s):\n  → p0001  posts\n✖ Another migration is running against this database and did not finish within 1 seconds (MIGRATION_LOCK_TIMEOUT). Nothing was changed.\n' = <Result SystemExit(1)>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_execution.py:248: AssertionError
+_________ test_pf2_an_existing_table_blocks_a_pending_project_revision _________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf2_an_existing_table_blo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908800bd90>
+
+    def test_pf2_an_existing_table_blocks_a_pending_project_revision(tmp_path, monkeypatch) -> None:
+        import sqlite3
+    
+        url = f"sqlite:///{tmp_path / 'db.sqlite'}"
+        use_database(monkeypatch, url)
+        root = project_with(tmp_path, {"0001_posts.py": create_table_revision("p0001", None, "posts")})
+        migrations.run_migrate(root, "framework")
+        with sqlite3.connect(tmp_path / "db.sqlite") as conn:
+            conn.execute("CREATE TABLE posts (id INTEGER PRIMARY KEY)")
+        with Recorder() as rec, pytest.raises(MigrationError) as caught:
+            migrations.run_migrate(root, "project")
+        text = str(caught.value)
+>       assert "posts" in text and "p0001" in text and "scratch" in text and "--empty" in text and str(tmp_path) not in text
+E       AssertionError: assert ('posts' in 'Migration failed: OperationalError (OperationalError)')
+
+tests/test_phase34_preflight.py:38: AssertionError
+_ test_pf5_framework_revision_ids_are_never_dependency_edges[down_revision = "0007_create_notifications_table"] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf5_framework_revision_id0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90882800c0>
+header = 'down_revision = "0007_create_notifications_table"'
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            'down_revision = "0007_create_notifications_table"',
+            'depends_on = "0004_rbac_refresh_tokens"',
+            'depends_on = ["0004_rbac_refresh_tokens", "x"]',
+        ],
+    )
+    def test_pf5_framework_revision_ids_are_never_dependency_edges(tmp_path, monkeypatch, header) -> None:
+        use_database(monkeypatch, f"sqlite:///{tmp_path / 'db.sqlite'}")
+        source = create_table_revision("p0001", None, "posts")
+        key = header.split(" =")[0]
+        source = "\n".join(header if line.startswith(key + " =") else line for line in source.splitlines())
+        root = project_with(tmp_path, {"0001_posts.py": source})
+        for command in (["migrate"], ["migrate:status"], ["migrate:history"], ["rollback", "--yes"]):
+            done = invoke(root, monkeypatch, *command)
+>           assert done.exit_code == 1 and "must not reference framework revisions" in done.output and "framework_requires" in done.output, command
+E           AssertionError: ['migrate']
+E           assert (1 == 1 and 'must not reference framework revisions' in '')
+E            +  where 1 = <Result KeyError('0007_create_notifications_table')>.exit_code
+E            +  and   '' = <Result KeyError('0007_create_notifications_table')>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_preflight.py:71: AssertionError
+_ test_pf5_framework_revision_ids_are_never_dependency_edges[depends_on = "0004_rbac_refresh_tokens"] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf5_framework_revision_id1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088478280>
+header = 'depends_on = "0004_rbac_refresh_tokens"'
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            'down_revision = "0007_create_notifications_table"',
+            'depends_on = "0004_rbac_refresh_tokens"',
+            'depends_on = ["0004_rbac_refresh_tokens", "x"]',
+        ],
+    )
+    def test_pf5_framework_revision_ids_are_never_dependency_edges(tmp_path, monkeypatch, header) -> None:
+        use_database(monkeypatch, f"sqlite:///{tmp_path / 'db.sqlite'}")
+        source = create_table_revision("p0001", None, "posts")
+        key = header.split(" =")[0]
+        source = "\n".join(header if line.startswith(key + " =") else line for line in source.splitlines())
+        root = project_with(tmp_path, {"0001_posts.py": source})
+        for command in (["migrate"], ["migrate:status"], ["migrate:history"], ["rollback", "--yes"]):
+            done = invoke(root, monkeypatch, *command)
+>           assert done.exit_code == 1 and "must not reference framework revisions" in done.output and "framework_requires" in done.output, command
+E           AssertionError: ['migrate']
+E           assert (1 == 1 and 'must not reference framework revisions' in '')
+E            +  where 1 = <Result KeyError('0004_rbac_refresh_tokens')>.exit_code
+E            +  and   '' = <Result KeyError('0004_rbac_refresh_tokens')>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_preflight.py:71: AssertionError
+_ test_pf5_framework_revision_ids_are_never_dependency_edges[depends_on = ["0004_rbac_refresh_tokens", "x"]] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf5_framework_revision_id2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90884781a0>
+header = 'depends_on = ["0004_rbac_refresh_tokens", "x"]'
+
+    @pytest.mark.parametrize(
+        "header",
+        [
+            'down_revision = "0007_create_notifications_table"',
+            'depends_on = "0004_rbac_refresh_tokens"',
+            'depends_on = ["0004_rbac_refresh_tokens", "x"]',
+        ],
+    )
+    def test_pf5_framework_revision_ids_are_never_dependency_edges(tmp_path, monkeypatch, header) -> None:
+        use_database(monkeypatch, f"sqlite:///{tmp_path / 'db.sqlite'}")
+        source = create_table_revision("p0001", None, "posts")
+        key = header.split(" =")[0]
+        source = "\n".join(header if line.startswith(key + " =") else line for line in source.splitlines())
+        root = project_with(tmp_path, {"0001_posts.py": source})
+        for command in (["migrate"], ["migrate:status"], ["migrate:history"], ["rollback", "--yes"]):
+            done = invoke(root, monkeypatch, *command)
+>           assert done.exit_code == 1 and "must not reference framework revisions" in done.output and "framework_requires" in done.output, command
+E           AssertionError: ['migrate']
+E           assert (1 == 1 and 'must not reference framework revisions' in '')
+E            +  where 1 = <Result KeyError('0004_rbac_refresh_tokens')>.exit_code
+E            +  and   '' = <Result KeyError('0004_rbac_refresh_tokens')>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_preflight.py:71: AssertionError
+__________________ test_pf6_framework_requires_is_not_an_edge __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf6_framework_requires_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088440130>
+
+    def test_pf6_framework_requires_is_not_an_edge(tmp_path, monkeypatch) -> None:
+        use_database(monkeypatch, f"sqlite:///{tmp_path / 'db.sqlite'}")
+        root = project_with(tmp_path, {"0001_posts.py": requires(create_table_revision("p0001", None, "posts"), "0004_rbac_refresh_tokens")})
+>       assert pf.framework_edge_problems(Path(root / "migrations" / "versions"), {"0004_rbac_refresh_tokens"}) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'framework_edge_problems'
+
+tests/test_phase34_preflight.py:78: AttributeError
+_ test_pf7_unsupported_framework_foreign_keys_are_refused[upgrade0-notifications.id] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_unsupported_framework0')
+upgrade = 'op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))'
+expected = 'notifications.id'
+
+    @pytest.mark.parametrize(
+        "upgrade, expected",
+        [
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))', "notifications.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer()), sa.ForeignKeyConstraint(["n"], ["queued_jobs.id"], ondelete="CASCADE"))', "queued_jobs.id"),
+            ('op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")', "scheduler_runs.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))', "users.email"),
+        ],
+    )
+    def test_pf7_unsupported_framework_foreign_keys_are_refused(tmp_path, upgrade, expected) -> None:
+>       problems, warnings = pf.foreign_key_problems(revision_with(tmp_path, upgrade))
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'foreign_key_problems'
+
+tests/test_phase34_preflight.py:92: AttributeError
+_ test_pf7_unsupported_framework_foreign_keys_are_refused[upgrade1-queued_jobs.id] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_unsupported_framework1')
+upgrade = 'op.create_table("a", sa.Column("n", sa.Integer()), sa.ForeignKeyConstraint(["n"], ["queued_jobs.id"], ondelete="CASCADE"))'
+expected = 'queued_jobs.id'
+
+    @pytest.mark.parametrize(
+        "upgrade, expected",
+        [
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))', "notifications.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer()), sa.ForeignKeyConstraint(["n"], ["queued_jobs.id"], ondelete="CASCADE"))', "queued_jobs.id"),
+            ('op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")', "scheduler_runs.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))', "users.email"),
+        ],
+    )
+    def test_pf7_unsupported_framework_foreign_keys_are_refused(tmp_path, upgrade, expected) -> None:
+>       problems, warnings = pf.foreign_key_problems(revision_with(tmp_path, upgrade))
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'foreign_key_problems'
+
+tests/test_phase34_preflight.py:92: AttributeError
+_ test_pf7_unsupported_framework_foreign_keys_are_refused[op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")-scheduler_runs.id] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_unsupported_framework2')
+upgrade = 'op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")'
+expected = 'scheduler_runs.id'
+
+    @pytest.mark.parametrize(
+        "upgrade, expected",
+        [
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))', "notifications.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer()), sa.ForeignKeyConstraint(["n"], ["queued_jobs.id"], ondelete="CASCADE"))', "queued_jobs.id"),
+            ('op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")', "scheduler_runs.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))', "users.email"),
+        ],
+    )
+    def test_pf7_unsupported_framework_foreign_keys_are_refused(tmp_path, upgrade, expected) -> None:
+>       problems, warnings = pf.foreign_key_problems(revision_with(tmp_path, upgrade))
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'foreign_key_problems'
+
+tests/test_phase34_preflight.py:92: AttributeError
+_ test_pf7_unsupported_framework_foreign_keys_are_refused[op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))-users.email] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_unsupported_framework3')
+upgrade = 'op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))'
+expected = 'users.email'
+
+    @pytest.mark.parametrize(
+        "upgrade, expected",
+        [
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))', "notifications.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer()), sa.ForeignKeyConstraint(["n"], ["queued_jobs.id"], ondelete="CASCADE"))', "queued_jobs.id"),
+            ('op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")', "scheduler_runs.id"),
+            ('op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))', "users.email"),
+        ],
+    )
+    def test_pf7_unsupported_framework_foreign_keys_are_refused(tmp_path, upgrade, expected) -> None:
+>       problems, warnings = pf.foreign_key_problems(revision_with(tmp_path, upgrade))
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'foreign_key_problems'
+
+tests/test_phase34_preflight.py:92: AttributeError
+_____ test_pf7_supported_targets_are_accepted_and_a_missing_ondelete_warns _____
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_supported_targets_are0')
+
+    def test_pf7_supported_targets_are_accepted_and_a_missing_ondelete_warns(tmp_path) -> None:
+        ok = 'op.create_table("a", sa.Column("u", sa.Integer(), sa.ForeignKey("users.id", ondelete="CASCADE")), sa.Column("r", sa.Integer(), sa.ForeignKey("roles.id", ondelete="SET NULL")))'
+>       assert pf.foreign_key_problems(revision_with(tmp_path, ok)) == ([], [])
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'foreign_key_problems'
+
+tests/test_phase34_preflight.py:98: AttributeError
+__ test_pf7_a_pending_revision_with_an_unsupported_foreign_key_blocks_migrate __
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_pf7_a_pending_revision_wi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90884404b0>
+
+    def test_pf7_a_pending_revision_with_an_unsupported_foreign_key_blocks_migrate(tmp_path, monkeypatch) -> None:
+        url = f"sqlite:///{tmp_path / 'db.sqlite'}"
+        use_database(monkeypatch, url)
+        bad = 'op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("notifications.id", ondelete="CASCADE")))'
+        root = project_with(tmp_path, {"0001_a.py": revision_source("p0001", None, bad, "pass")})
+>       with Recorder() as rec, pytest.raises(MigrationError, match="notifications.id"):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE MigrationError
+
+tests/test_phase34_preflight.py:109: Failed
+________ test_pf11_scope_matrix_is_generated_from_the_shared_definition ________
+
+    def test_pf11_scope_matrix_is_generated_from_the_shared_definition() -> None:
+>       from fastapi_modular_framework.cli.services import migration_plan as plan
+E       ImportError: cannot import name 'migration_plan' from 'fastapi_modular_framework.cli.services' (/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/src/fastapi_modular_framework/cli/services/__init__.py)
+
+tests/test_phase34_preflight.py:126: ImportError
+____________ test_downgrade_irreversibility_is_detected_statically _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_downgrade_irreversibility0')
+
+    def test_downgrade_irreversibility_is_detected_statically(tmp_path) -> None:
+        path = tmp_path / "r.py"
+        path.write_text(revision_source("r1", None, "pass", 'raise NotImplementedError("never")'))
+>       assert pf.downgrade_is_irreversible(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'downgrade_is_irreversible'
+
+tests/test_phase34_preflight.py:161: AttributeError
+____________ test_rb1_default_scope_is_the_project_when_configured _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb1_default_scope_is_the_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a2f3540>
+
+    def test_rb1_default_scope_is_the_project_when_configured(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        done = invoke(root, monkeypatch, "rollback", "--yes")
+        assert done.exit_code == 0, done.output
+>       assert project_row(url) == ["p0001"] and framework_row(url) == [FRAMEWORK_HEAD] and "notes" not in sqlite_tables(url)
+E       AssertionError: assert (['p0002'] == ['p0001']
+E         
+E         At index 0 diff: 'p0002' != 'p0001'
+E         Use -v to get more diff)
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:33: AssertionError
+_____________ test_rb2_steps_are_counted_on_the_project_chain_only _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb2_steps_are_counted_on_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088262890>
+
+    def test_rb2_steps_are_counted_on_the_project_chain_only(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, THREE)
+>       assert invoke(root, monkeypatch, "rollback", "--scope", "project", "--steps", "2", "--yes").exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb2_steps_are_counted_on_0/proj'), <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088262890>, 'rollback', '--scope', 'project', '--steps', '2', '--yes')
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:39: AssertionError
+______ test_rb3_more_steps_than_the_chain_is_refused_and_changes_nothing _______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb3_more_steps_than_the_c0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90882632a0>
+
+    def test_rb3_more_steps_than_the_chain_is_refused_and_changes_nothing(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--steps", "5", "--yes")
+>       assert done.exit_code == 1 and "only 2" in done.output and database_bytes(url) == before
+E       AssertionError: assert (1 == 1 and 'only 2' in 'Current revision: 0007_create_notifications_table\nRolling back 5 migration(s) to: 0002_rename_password_hash\n⚠ Rolli... failed: NotImplementedError: Irreversible migration: Argon2id password hashes cannot be reversed back to plaintext.\n')
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+E        +  and   'Current revision: 0007_create_notifications_table\nRolling back 5 migration(s) to: 0002_rename_password_hash\n⚠ Rolli... failed: NotImplementedError: Irreversible migration: Argon2id password hashes cannot be reversed back to plaintext.\n' = <Result SystemExit(1)>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:49: AssertionError
+______________________ test_rb4_target_revision_rollback _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb4_target_revision_rollb0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90885c95c0>
+
+    def test_rb4_target_revision_rollback(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, THREE)
+        done = invoke(root, monkeypatch, "rollback", "--to", "p0001", "--yes")
+>       assert done.exit_code == 0, done.output
+E       AssertionError: Usage: manage.py rollback [OPTIONS]
+E         Try 'manage.py rollback --help' for help.
+E         
+E         Error: No such option: --to
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:55: AssertionError
+_______________ test_rb5_target_validation[nope-not a revision] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb5_target_validation_nop0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908855fbd0>
+target = 'nope', message = 'not a revision'
+
+    @pytest.mark.parametrize(
+        "target, message",
+        [("nope", "not a revision"), ("p0002", "already"), ("0007_create_notifications_table", "not a revision"), ("p0003", "not an earlier")],
+    )
+    def test_rb5_target_validation(tmp_path, monkeypatch, target: str, message: str) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)  # database at p0002
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--to", target, "--yes")
+>       assert done.exit_code == 1 and message in done.output and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:68: AssertionError
+__________________ test_rb5_target_validation[p0002-already] ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb5_target_validation_p000')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088691da0>
+target = 'p0002', message = 'already'
+
+    @pytest.mark.parametrize(
+        "target, message",
+        [("nope", "not a revision"), ("p0002", "already"), ("0007_create_notifications_table", "not a revision"), ("p0003", "not an earlier")],
+    )
+    def test_rb5_target_validation(tmp_path, monkeypatch, target: str, message: str) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)  # database at p0002
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--to", target, "--yes")
+>       assert done.exit_code == 1 and message in done.output and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:68: AssertionError
+__ test_rb5_target_validation[0007_create_notifications_table-not a revision] __
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb5_target_validation_0000')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908877cd70>
+target = '0007_create_notifications_table', message = 'not a revision'
+
+    @pytest.mark.parametrize(
+        "target, message",
+        [("nope", "not a revision"), ("p0002", "already"), ("0007_create_notifications_table", "not a revision"), ("p0003", "not an earlier")],
+    )
+    def test_rb5_target_validation(tmp_path, monkeypatch, target: str, message: str) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)  # database at p0002
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--to", target, "--yes")
+>       assert done.exit_code == 1 and message in done.output and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:68: AssertionError
+_______________ test_rb5_target_validation[p0003-not an earlier] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb5_target_validation_p001')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908911e970>
+target = 'p0003', message = 'not an earlier'
+
+    @pytest.mark.parametrize(
+        "target, message",
+        [("nope", "not a revision"), ("p0002", "already"), ("0007_create_notifications_table", "not a revision"), ("p0003", "not an earlier")],
+    )
+    def test_rb5_target_validation(tmp_path, monkeypatch, target: str, message: str) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)  # database at p0002
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--to", target, "--yes")
+>       assert done.exit_code == 1 and message in done.output and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:68: AssertionError
+_______ test_rb5_base_is_valid_for_the_project_and_options_are_exclusive _______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb5_base_is_valid_for_the0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089472f20>
+
+    def test_rb5_base_is_valid_for_the_project_and_options_are_exclusive(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        both = invoke(root, monkeypatch, "rollback", "--to", "p0001", "--steps", "1", "--yes")
+        assert both.exit_code == 2
+        done = invoke(root, monkeypatch, "rollback", "--to", "base", "--yes")
+>       assert done.exit_code == 0 and project_row(url) == []
+E       assert (2 == 0)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:76: AssertionError
+________________ test_rb7_framework_rollback_outside_production ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb7_framework_rollback_ou0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089eb9cc0>
+
+    def test_rb7_framework_rollback_outside_production(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", "--yes")
+>       assert done.exit_code == 0, done.output
+E       AssertionError: Usage: manage.py rollback [OPTIONS]
+E         Try 'manage.py rollback --help' for help.
+E         
+E         Error: No such option: --scope
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:93: AssertionError
+_ test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra0-None] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb8_framework_rollback_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a6386e0>
+extra = ['--yes'], answer = None
+
+    @pytest.mark.parametrize(
+        "extra, answer",
+        [
+            (["--yes"], None),
+            (["--yes", "--confirm-revision", "0006_create_scheduler_tables"], None),
+            ([], "y\n"),
+            ([], "0006_create_scheduler_tables\n"),
+        ],
+    )
+    def test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags(tmp_path, monkeypatch, extra, answer) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        set_production(monkeypatch)
+        touched: list[str] = []
+        real = MigrationService.current_revisions
+        monkeypatch.setattr(MigrationService, "current_revisions", lambda self: (touched.append("db"), real(self))[1])
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", *extra, input=answer)
+>       assert done.exit_code == 1 and "production" in done.output.lower() and "backup" in done.output.lower()
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:117: AssertionError
+_ test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra1-None] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb8_framework_rollback_is1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a51eac0>
+extra = ['--yes', '--confirm-revision', '0006_create_scheduler_tables']
+answer = None
+
+    @pytest.mark.parametrize(
+        "extra, answer",
+        [
+            (["--yes"], None),
+            (["--yes", "--confirm-revision", "0006_create_scheduler_tables"], None),
+            ([], "y\n"),
+            ([], "0006_create_scheduler_tables\n"),
+        ],
+    )
+    def test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags(tmp_path, monkeypatch, extra, answer) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        set_production(monkeypatch)
+        touched: list[str] = []
+        real = MigrationService.current_revisions
+        monkeypatch.setattr(MigrationService, "current_revisions", lambda self: (touched.append("db"), real(self))[1])
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", *extra, input=answer)
+>       assert done.exit_code == 1 and "production" in done.output.lower() and "backup" in done.output.lower()
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:117: AssertionError
+_ test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra2-y\n] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb8_framework_rollback_is2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089fc9cc0>
+extra = [], answer = 'y\n'
+
+    @pytest.mark.parametrize(
+        "extra, answer",
+        [
+            (["--yes"], None),
+            (["--yes", "--confirm-revision", "0006_create_scheduler_tables"], None),
+            ([], "y\n"),
+            ([], "0006_create_scheduler_tables\n"),
+        ],
+    )
+    def test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags(tmp_path, monkeypatch, extra, answer) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        set_production(monkeypatch)
+        touched: list[str] = []
+        real = MigrationService.current_revisions
+        monkeypatch.setattr(MigrationService, "current_revisions", lambda self: (touched.append("db"), real(self))[1])
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", *extra, input=answer)
+>       assert done.exit_code == 1 and "production" in done.output.lower() and "backup" in done.output.lower()
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:117: AssertionError
+_ test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra3-0006_create_scheduler_tables\n] _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb8_framework_rollback_is3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089fcaa50>
+extra = [], answer = '0006_create_scheduler_tables\n'
+
+    @pytest.mark.parametrize(
+        "extra, answer",
+        [
+            (["--yes"], None),
+            (["--yes", "--confirm-revision", "0006_create_scheduler_tables"], None),
+            ([], "y\n"),
+            ([], "0006_create_scheduler_tables\n"),
+        ],
+    )
+    def test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags(tmp_path, monkeypatch, extra, answer) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        set_production(monkeypatch)
+        touched: list[str] = []
+        real = MigrationService.current_revisions
+        monkeypatch.setattr(MigrationService, "current_revisions", lambda self: (touched.append("db"), real(self))[1])
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", *extra, input=answer)
+>       assert done.exit_code == 1 and "production" in done.output.lower() and "backup" in done.output.lower()
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:117: AssertionError
+_______ test_rb8_the_block_also_covers_a_layout_that_owns_an_alembic_ini _______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb8_the_block_also_covers0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a5427b0>
+
+    def test_rb8_the_block_also_covers_a_layout_that_owns_an_alembic_ini(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, apply=False)
+        (root / "alembic.ini").write_text("[alembic]\nscript_location = alembic\n")
+        set_production(monkeypatch)
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", "--yes")
+>       assert done.exit_code == 1 and "production" in done.output.lower()
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:126: AssertionError
+__________ test_rb9_rb10_production_project_rollback_needs_the_target __________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb9_rb10_production_proje0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a6611d0>
+
+    def test_rb9_rb10_production_project_rollback_needs_the_target(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        set_production(monkeypatch)
+        before = database_bytes(url)
+        bare = invoke(root, monkeypatch, "rollback", "--yes")
+>       assert bare.exit_code == 1 and "p0001" in bare.output and "confirm" in bare.output.lower()
+E       assert (0 == 1)
+E        +  where 0 = <Result okay>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:134: AssertionError
+_______ test_rb11_production_project_rollback_with_the_confirmed_target ________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb11_production_project_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908ab60360>
+
+    def test_rb11_production_project_rollback_with_the_confirmed_target(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, THREE)
+        set_production(monkeypatch)
+        flag = invoke(root, monkeypatch, "rollback", "--yes", "--confirm-revision", "p0002")
+>       assert flag.exit_code == 0, flag.output
+E       AssertionError: Usage: manage.py rollback [OPTIONS]
+E         Try 'manage.py rollback --help' for help.
+E         
+E         Error: No such option: --confirm-revision
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:145: AssertionError
+______ test_rb13_a_given_confirmation_must_match_even_outside_production _______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb13_a_given_confirmation0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a4c1320>
+
+    def test_rb13_a_given_confirmation_must_match_even_outside_production(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--yes", "--confirm-revision", "wrong")
+>       assert done.exit_code == 1 and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:163: AssertionError
+______ test_rb14_scope_current_target_and_warning_come_before_the_prompt _______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb14_scope_current_target0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a6629e0>
+
+    def test_rb14_scope_current_target_and_warning_come_before_the_prompt(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        done = invoke(root, monkeypatch, "rollback", input="n\n")
+        text = done.output
+        for label in ("Scope: project", "Current revision: p0002", "Target revision: p0001", "p0002", "permanently delete data"):
+>           assert label in text, label
+E           AssertionError: Scope: project
+E           assert 'Scope: project' in 'Current revision: 0007_create_notifications_table\nRolling back 1 migration(s) to: 0006_create_scheduler_tables\n⚠ Ro... permanently delete data stored by those migrations.\nProceed with rollback? [y/N]: n\nAborted. Nothing was changed.\n'
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:171: AssertionError
+__________________ test_rb25_rollback_never_accepts_scope_all __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb25_rollback_never_accep0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a4c0fa0>
+
+    def test_rb25_rollback_never_accepts_scope_all(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--scope", "all", "--yes")
+>       assert done.exit_code == 2 and "one scope" in done.output and database_bytes(url) == before
+E       assert (2 == 2 and 'one scope' in "Usage: manage.py rollback [OPTIONS]\nTry 'manage.py rollback --help' for help.\n\nError: No such option: --scope\n")
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +  and   "Usage: manage.py rollback [OPTIONS]\nTry 'manage.py rollback --help' for help.\n\nError: No such option: --scope\n" = <Result SystemExit(2)>.output
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:180: AssertionError
+_____ test_rb15_an_irreversible_framework_range_is_refused_before_any_ddl ______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb15_an_irreversible_fram0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a5dff50>
+
+    def test_rb15_an_irreversible_framework_range_is_refused_before_any_ddl(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        for args in (["--steps", "5"], ["--to", "0002_rename_password_hash"]):
+            with Recorder() as rec:
+                done = invoke(root, monkeypatch, "rollback", "--scope", "framework", *args, "--yes")
+>           assert done.exit_code == 1 and "Irreversible" in done.output and "0003_hash_plaintext_passwords" in done.output
+E           assert (2 == 1)
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:192: AssertionError
+____ test_rb16_the_last_reversible_step_is_allowed_then_the_next_is_refused ____
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb16_the_last_reversible_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a4f42f0>
+
+    def test_rb16_the_last_reversible_step_is_allowed_then_the_next_is_refused(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, apply=False)
+        MigrationService.for_scope(root, "framework").upgrade("0004_rbac_refresh_tokens")
+>       assert invoke(root, monkeypatch, "rollback", "--scope", "framework", "--yes").exit_code == 0
+E       AssertionError: assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+E        +    where <Result SystemExit(2)> = invoke(PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb16_the_last_reversible_0/proj'), <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a4f42f0>, 'rollback', '--scope', 'framework', '--yes')
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:199: AssertionError
+________ test_rb17_the_irreversible_list_matches_the_packaged_revisions ________
+
+    def test_rb17_the_irreversible_list_matches_the_packaged_revisions() -> None:
+        framework = MigrationService.for_scope(Path("."), "framework")
+>       found = {rev.revision for rev in framework.script.walk_revisions("base", "heads") if pf.downgrade_is_irreversible(Path(rev.path))}
+                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.cli.services.migration_preflight' has no attribute 'downgrade_is_irreversible'
+
+tests/test_phase34_rollback.py:207: AttributeError
+_ test_rb18_rb19_an_applied_project_requirement_blocks_the_framework_rollback __
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb18_rb19_an_applied_proj0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089fc89f0>
+
+    def test_rb18_rb19_an_applied_project_requirement_blocks_the_framework_rollback(tmp_path, monkeypatch) -> None:
+        source = requires(create_table_revision("p0001", None, "posts"), "0004_rbac_refresh_tokens")
+        root, url = applied_project(tmp_path, monkeypatch, {"0001_posts.py": source})
+        before = database_bytes(url)
+        with Recorder() as rec:
+            done = invoke(root, monkeypatch, "rollback", "--scope", "framework", "--steps", "4", "--yes")
+>       assert done.exit_code == 1 and "p0001" in done.output and "0004_rbac_refresh_tokens" in done.output
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:217: AssertionError
+_____ test_rb20_an_applied_project_revision_without_its_file_fails_closed ______
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb20_an_applied_project_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089fc8d70>
+
+    def test_rb20_an_applied_project_revision_without_its_file_fails_closed(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        (root / "migrations" / "versions" / "0002_notes.py").unlink()
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--scope", "framework", "--yes")
+>       assert done.exit_code == 1 and "p0002" in done.output and database_bytes(url) == before
+E       assert (2 == 1)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:232: AssertionError
+_ test_rb21_an_irreversible_project_revision_is_refused_but_the_ones_above_it_are_not _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb21_an_irreversible_proj0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908aaa4d70>
+
+    def test_rb21_an_irreversible_project_revision_is_refused_but_the_ones_above_it_are_not(tmp_path, monkeypatch) -> None:
+        revisions = {
+            "0001_posts.py": create_table_revision("p0001", None, "posts"),
+            "0002_notes.py": revision_source("p0002", "p0001", 'op.create_table("notes", sa.Column("id", sa.Integer(), primary_key=True))', 'raise NotImplementedError("no way back")'),
+            "0003_tags.py": create_table_revision("p0003", "p0002", "tags"),
+        }
+        root, url = applied_project(tmp_path, monkeypatch, revisions)
+>       assert invoke(root, monkeypatch, "rollback", "--yes").exit_code == 0 and project_row(url) == ["p0002"]
+E       AssertionError: assert (0 == 0 and ['p0003'] == ['p0002']
+E        +  where 0 = <Result okay>.exit_code
+E        +    where <Result okay> = invoke(PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb21_an_irreversible_proj0/proj'), <_pytest.monkeypatch.MonkeyPatch object at 0x7b908aaa4d70>, 'rollback', '--yes')
+E         
+E         At index 0 diff: 'p0003' != 'p0002'
+E         Use -v to get more diff)
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:242: AssertionError
+___ test_rb22_a_failing_downgrade_is_reported_redacted_with_the_reread_state ___
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb22_a_failing_downgrade_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908948d7f0>
+
+    def test_rb22_a_failing_downgrade_is_reported_redacted_with_the_reread_state(tmp_path, monkeypatch) -> None:
+        revisions = {
+            "0001_posts.py": create_table_revision("p0001", None, "posts"),
+            "0002_bad.py": revision_source("p0002", "p0001", "pass", 'raise RuntimeError("down boom password=hunter2")'),
+        }
+        root, url = applied_project(tmp_path, monkeypatch, revisions)
+        done = invoke(root, monkeypatch, "rollback", "--yes")
+>       assert done.exit_code == 1 and "Rollback failed" in done.output and "hunter2" not in done.output and str(tmp_path) not in done.output
+E       assert (0 == 1)
+E        +  where 0 = <Result okay>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:256: AssertionError
+________________________ test_rb23_nothing_to_roll_back ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb23_nothing_to_roll_back0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9089132a50>
+
+    def test_rb23_nothing_to_roll_back(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, apply=False)
+        MigrationService.for_scope(root, "framework").upgrade("head")
+        before = database_bytes(url)
+        done = invoke(root, monkeypatch, "rollback", "--yes")
+>       assert done.exit_code == 1 and "Nothing to roll back" in done.output and database_bytes(url) == before
+E       assert (0 == 1)
+E        +  where 0 = <Result okay>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:265: AssertionError
+_ test_rb26_a_head_that_changes_while_waiting_for_the_lock_aborts_the_rollback _
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb26_a_head_that_changes_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90887aae40>
+
+    def test_rb26_a_head_that_changes_while_waiting_for_the_lock_aborts_the_rollback(tmp_path, monkeypatch) -> None:
+        import sqlite3
+    
+        root, url = applied_project(tmp_path, monkeypatch, THREE)
+        real = runtime.acquire_migration_lock
+    
+        def racing(connection, **kwargs):  # another runner advances the project head while this one waits for the lock
+            with sqlite3.connect(url.removeprefix("sqlite:///")) as other:
+                other.execute("UPDATE alembic_version_blogapp SET version_num = 'p0002'")
+            return real(connection, **kwargs)
+    
+        monkeypatch.setattr(runtime, "acquire_migration_lock", racing)
+        done = invoke(root, monkeypatch, "rollback", "--yes")
+>       assert done.exit_code == 1 and "changed while waiting" in done.output and "Nothing was changed" in done.output
+E       assert (0 == 1)
+E        +  where 0 = <Result okay>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:284: AssertionError
+____________ test_rb27_the_guard_matches_mismatches_and_is_optional ____________
+
+    def test_rb27_the_guard_matches_mismatches_and_is_optional() -> None:
+>       runtime.verify_expected_current(("p0002",), None)  # absent: legacy behaviour
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'fastapi_modular_framework.migrations.runtime' has no attribute 'verify_expected_current'
+
+tests/test_phase34_rollback.py:289: AttributeError
+________________ test_rb28_reset_defaults_to_the_project_scope _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb28_reset_defaults_to_th0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908855df60>
+
+    def test_rb28_reset_defaults_to_the_project_scope(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        done = invoke(root, monkeypatch, "migrate:reset", "--yes")
+>       assert done.exit_code == 0, done.output
+E       AssertionError: ⚠ DANGER: this downgrades ALL migrations back to an empty schema.
+E         
+E           * Every table created by the migrations (and ALL DATA in them) is dropped.
+E           * It is NOT the same as 'rollback': rollback undoes the last step; reset undoes everything.
+E           * It is NOT a database drop: the database itself and migration files are kept,
+E             and migrations marked irreversible will stop the process.
+E           * Back up your data first. This cannot be undone.
+E         Database: SQLite  |  Current revision: 0007_create_notifications_table
+E         ✖ Rollback failed: NotImplementedError: Irreversible migration: Argon2id password hashes cannot be reversed back to plaintext.
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:301: AssertionError
+___________ test_rb28_the_typed_word_is_still_required_interactively ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb28_the_typed_word_is_st0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b90881e2510>
+
+    def test_rb28_the_typed_word_is_still_required_interactively(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        wrong = invoke(root, monkeypatch, "migrate:reset", input="y\nnope\n")
+        assert wrong.exit_code == 1 and project_row(url) == ["p0002"]
+        right = invoke(root, monkeypatch, "migrate:reset", input="y\nreset\n")
+>       assert right.exit_code == 0 and project_row(url) == []
+E       assert (1 == 0)
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:310: AssertionError
+_____________ test_rb29_a_reset_that_cannot_finish_changes_nothing _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb29_a_reset_that_cannot_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088261b70>
+
+    def test_rb29_a_reset_that_cannot_finish_changes_nothing(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        before = database_bytes(url)
+        for scope in ("all", "framework"):
+            with Recorder() as rec:
+                done = invoke(root, monkeypatch, "migrate:reset", "--scope", scope, "--yes")
+>           assert done.exit_code == 1 and "Irreversible" in done.output and rec.writes == []
+E           assert (2 == 1)
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:319: AssertionError
+_____________ test_rb30_a_reversible_framework_range_can_be_reset ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb30_a_reversible_framewo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b9088263f50>
+
+    def test_rb30_a_reversible_framework_range_can_be_reset(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch, apply=False)
+        MigrationService.for_scope(root, "framework").upgrade("0002_rename_password_hash")
+        done = invoke(root, monkeypatch, "migrate:reset", "--scope", "framework", "--yes")
+>       assert done.exit_code == 0, done.output
+E       AssertionError: Usage: manage.py migrate:reset [OPTIONS]
+E         Try 'manage.py migrate:reset --help' for help.
+E         
+E         Error: No such option: --scope
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:327: AssertionError
+___________ test_rb31_reset_is_blocked_in_production_for_every_scope ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-30/test_rb31_reset_is_blocked_in_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b908a2f38c0>
+
+    def test_rb31_reset_is_blocked_in_production_for_every_scope(tmp_path, monkeypatch) -> None:
+        root, url = applied_project(tmp_path, monkeypatch)
+        set_production(monkeypatch)
+        before = database_bytes(url)
+        for scope in ("project", "framework", "all"):
+            done = invoke(root, monkeypatch, "migrate:reset", "--scope", scope, "--yes")
+>           assert done.exit_code == 1 and "disabled" in done.output
+E           assert (2 == 1)
+E            +  where 2 = <Result SystemExit(2)>.exit_code
+
+/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase34_rollback.py:337: AssertionError
+=============================== warnings summary ===============================
+tests/test_phase34_preflight.py::test_pf5_framework_revision_ids_are_never_dependency_edges[down_revision = "0007_create_notifications_table"]
+  /home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/venv/lib/python3.14/site-packages/alembic/script/revision.py:236: UserWarning: Revision 0007_create_notifications_table referenced from 0007_create_notifications_table -> p0001 (head), posts is not present
+    util.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_phase34_cli.py::test_cl1_cl2_commands_are_thin_and_share_one_scope_parser
+FAILED tests/test_phase34_cli.py::test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate]
+FAILED tests/test_phase34_cli.py::test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate:status]
+FAILED tests/test_phase34_cli.py::test_cl3_an_unknown_scope_is_exit_2_for_every_command[migrate:history]
+FAILED tests/test_phase34_cli.py::test_cl7_json_for_status_and_history_only
+FAILED tests/test_phase34_cli.py::test_cl7_json_without_a_project_scope_has_the_framework_only
+FAILED tests/test_phase34_cli.py::test_cl8_help_documents_the_new_options - A...
+FAILED tests/test_phase34_execution.py::test_x10_partial_failure_report - ass...
+FAILED tests/test_phase34_execution.py::test_x11_a_failing_framework_step_means_the_project_is_not_run
+FAILED tests/test_phase34_execution.py::test_x12_the_reported_state_equals_the_reread_state
+FAILED tests/test_phase34_execution.py::test_x15_x16_invalid_scopes_are_usage_errors
+FAILED tests/test_phase34_execution.py::test_x19_a_second_application_creating_the_same_table_is_refused_before_ddl
+FAILED tests/test_phase34_execution.py::test_lk6_a_lock_timeout_is_reported_without_driver_text
+FAILED tests/test_phase34_preflight.py::test_pf2_an_existing_table_blocks_a_pending_project_revision
+FAILED tests/test_phase34_preflight.py::test_pf5_framework_revision_ids_are_never_dependency_edges[down_revision = "0007_create_notifications_table"]
+FAILED tests/test_phase34_preflight.py::test_pf5_framework_revision_ids_are_never_dependency_edges[depends_on = "0004_rbac_refresh_tokens"]
+FAILED tests/test_phase34_preflight.py::test_pf5_framework_revision_ids_are_never_dependency_edges[depends_on = ["0004_rbac_refresh_tokens", "x"]]
+FAILED tests/test_phase34_preflight.py::test_pf6_framework_requires_is_not_an_edge
+FAILED tests/test_phase34_preflight.py::test_pf7_unsupported_framework_foreign_keys_are_refused[upgrade0-notifications.id]
+FAILED tests/test_phase34_preflight.py::test_pf7_unsupported_framework_foreign_keys_are_refused[upgrade1-queued_jobs.id]
+FAILED tests/test_phase34_preflight.py::test_pf7_unsupported_framework_foreign_keys_are_refused[op.create_foreign_key("fk", "a", "scheduler_runs", ["n"], ["id"], ondelete="CASCADE")-scheduler_runs.id]
+FAILED tests/test_phase34_preflight.py::test_pf7_unsupported_framework_foreign_keys_are_refused[op.create_table("a", sa.Column("n", sa.Integer(), sa.ForeignKey("users.email", ondelete="CASCADE")))-users.email]
+FAILED tests/test_phase34_preflight.py::test_pf7_supported_targets_are_accepted_and_a_missing_ondelete_warns
+FAILED tests/test_phase34_preflight.py::test_pf7_a_pending_revision_with_an_unsupported_foreign_key_blocks_migrate
+FAILED tests/test_phase34_preflight.py::test_pf11_scope_matrix_is_generated_from_the_shared_definition
+FAILED tests/test_phase34_preflight.py::test_downgrade_irreversibility_is_detected_statically
+FAILED tests/test_phase34_rollback.py::test_rb1_default_scope_is_the_project_when_configured
+FAILED tests/test_phase34_rollback.py::test_rb2_steps_are_counted_on_the_project_chain_only
+FAILED tests/test_phase34_rollback.py::test_rb3_more_steps_than_the_chain_is_refused_and_changes_nothing
+FAILED tests/test_phase34_rollback.py::test_rb4_target_revision_rollback - As...
+FAILED tests/test_phase34_rollback.py::test_rb5_target_validation[nope-not a revision]
+FAILED tests/test_phase34_rollback.py::test_rb5_target_validation[p0002-already]
+FAILED tests/test_phase34_rollback.py::test_rb5_target_validation[0007_create_notifications_table-not a revision]
+FAILED tests/test_phase34_rollback.py::test_rb5_target_validation[p0003-not an earlier]
+FAILED tests/test_phase34_rollback.py::test_rb5_base_is_valid_for_the_project_and_options_are_exclusive
+FAILED tests/test_phase34_rollback.py::test_rb7_framework_rollback_outside_production
+FAILED tests/test_phase34_rollback.py::test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra0-None]
+FAILED tests/test_phase34_rollback.py::test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra1-None]
+FAILED tests/test_phase34_rollback.py::test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra2-y\n]
+FAILED tests/test_phase34_rollback.py::test_rb8_framework_rollback_is_blocked_in_production_whatever_the_flags[extra3-0006_create_scheduler_tables\n]
+FAILED tests/test_phase34_rollback.py::test_rb8_the_block_also_covers_a_layout_that_owns_an_alembic_ini
+FAILED tests/test_phase34_rollback.py::test_rb9_rb10_production_project_rollback_needs_the_target
+FAILED tests/test_phase34_rollback.py::test_rb11_production_project_rollback_with_the_confirmed_target
+FAILED tests/test_phase34_rollback.py::test_rb13_a_given_confirmation_must_match_even_outside_production
+FAILED tests/test_phase34_rollback.py::test_rb14_scope_current_target_and_warning_come_before_the_prompt
+FAILED tests/test_phase34_rollback.py::test_rb25_rollback_never_accepts_scope_all
+FAILED tests/test_phase34_rollback.py::test_rb15_an_irreversible_framework_range_is_refused_before_any_ddl
+FAILED tests/test_phase34_rollback.py::test_rb16_the_last_reversible_step_is_allowed_then_the_next_is_refused
+FAILED tests/test_phase34_rollback.py::test_rb17_the_irreversible_list_matches_the_packaged_revisions
+FAILED tests/test_phase34_rollback.py::test_rb18_rb19_an_applied_project_requirement_blocks_the_framework_rollback
+FAILED tests/test_phase34_rollback.py::test_rb20_an_applied_project_revision_without_its_file_fails_closed
+FAILED tests/test_phase34_rollback.py::test_rb21_an_irreversible_project_revision_is_refused_but_the_ones_above_it_are_not
+FAILED tests/test_phase34_rollback.py::test_rb22_a_failing_downgrade_is_reported_redacted_with_the_reread_state
+FAILED tests/test_phase34_rollback.py::test_rb23_nothing_to_roll_back - asser...
+FAILED tests/test_phase34_rollback.py::test_rb26_a_head_that_changes_while_waiting_for_the_lock_aborts_the_rollback
+FAILED tests/test_phase34_rollback.py::test_rb27_the_guard_matches_mismatches_and_is_optional
+FAILED tests/test_phase34_rollback.py::test_rb28_reset_defaults_to_the_project_scope
+FAILED tests/test_phase34_rollback.py::test_rb28_the_typed_word_is_still_required_interactively
+FAILED tests/test_phase34_rollback.py::test_rb29_a_reset_that_cannot_finish_changes_nothing
+FAILED tests/test_phase34_rollback.py::test_rb30_a_reversible_framework_range_can_be_reset
+FAILED tests/test_phase34_rollback.py::test_rb31_reset_is_blocked_in_production_for_every_scope
+61 failed, 56 passed, 1 warning in 3.95s

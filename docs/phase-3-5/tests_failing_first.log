@@ -1,0 +1,54 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_phase35_cli.py __________________
+ImportError while importing test module '/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase35_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase35_cli.py:13: in <module>
+    from tests.phase35_helpers import (  # noqa: F401
+tests/phase35_helpers.py:7: in <module>
+    from fastapi_modular_framework.cli.services import migration_validation as mv
+E   ImportError: cannot import name 'migration_validation' from 'fastapi_modular_framework.cli.services' (/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/src/fastapi_modular_framework/cli/services/__init__.py)
+_________________ ERROR collecting tests/test_phase35_graph.py _________________
+ImportError while importing test module '/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase35_graph.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase35_graph.py:9: in <module>
+    from fastapi_modular_framework.cli.services import revision_graph as rg
+E   ImportError: cannot import name 'revision_graph' from 'fastapi_modular_framework.cli.services' (/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/src/fastapi_modular_framework/cli/services/__init__.py)
+________________ ERROR collecting tests/test_phase35_models.py _________________
+ImportError while importing test module '/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase35_models.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase35_models.py:11: in <module>
+    from tests.phase35_helpers import isolate, project_with, table_rev  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/phase35_helpers.py:7: in <module>
+    from fastapi_modular_framework.cli.services import migration_validation as mv
+E   ImportError: cannot import name 'migration_validation' from 'fastapi_modular_framework.cli.services' (/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/src/fastapi_modular_framework/cli/services/__init__.py)
+______________ ERROR collecting tests/test_phase35_validation.py _______________
+ImportError while importing test module '/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/tests/test_phase35_validation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase35_validation.py:12: in <module>
+    from fastapi_modular_framework.cli.services import migration_validation as mv
+E   ImportError: cannot import name 'migration_validation' from 'fastapi_modular_framework.cli.services' (/home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/src/fastapi_modular_framework/cli/services/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_phase35_cli.py
+ERROR tests/test_phase35_graph.py
+ERROR tests/test_phase35_models.py
+ERROR tests/test_phase35_validation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.51s
