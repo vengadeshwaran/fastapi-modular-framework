@@ -110,6 +110,15 @@ EXTRA_NOTES: Mapping[str, tuple[tuple[str, str], ...]] = {
 }
 
 
+#: Optional integration distributions that the project generator's *starter files* need although the framework itself treats
+#: them as optional: ``notifications`` scaffolds ``welcome.html``/``welcome.txt`` and presets ``NOTIFICATION_TEMPLATE_DIR`` to
+#: them, so a generated project needs Jinja2 (the ``templates`` extra). Not part of ``MODULE_RUNTIME``: the module extras
+#: stay free of optional integrations.
+STARTER_INTEGRATIONS: Mapping[str, tuple[str, ...]] = {
+    "notifications": ("Jinja2",),
+}
+
+
 def implied_settings(modules: Iterable[str]) -> dict[str, str]:
     """Settings the generated project must override so the selected modules start with their defaults.
 
@@ -158,6 +167,7 @@ def optional_integrations(modules: Iterable[str], overrides: Mapping[str, str] |
     """(distribution, what needs it) for each optional package of the selected modules that is NOT installed."""
     active = tuple(modules)
     installed = {canonical(re.split(r"[\[<>=!~ ]", line, maxsplit=1)[0]) for line in runtime_requirements(active, overrides)}
+    installed |= {canonical(d) for module in active for d in STARTER_INTEGRATIONS.get(module, ())}
     found: dict[str, str] = {}
     for module, setting, value, _import_name, pip_name in PACKAGE_RULES:
         if module in active and canonical(pip_name) not in installed:
@@ -202,6 +212,7 @@ def framework_extras(modules: Iterable[str], overrides: Mapping[str, str] | None
     active = tuple(modules)
     settings = dict(implied_settings(active) if overrides is None else overrides)
     extras = {MODULE_EXTRAS[m] for m in active if m in MODULE_EXTRAS}
+    extras |= {INTEGRATION_EXTRAS[canonical(d)] for m in active for d in STARTER_INTEGRATIONS.get(m, ())}
     for module, setting, value, _import_name, pip_name in PACKAGE_RULES:
         if module in active and settings.get(setting) == value and canonical(pip_name) in INTEGRATION_EXTRAS:
             extras.add(INTEGRATION_EXTRAS[canonical(pip_name)])

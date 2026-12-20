@@ -336,7 +336,7 @@ def _generate(tmp_path: Path, modules: list[str]) -> Path:
     return ProjectGenerator(tmp_path, modules=resolve_selection(modules).modules).generate("Blog API").target
 
 
-@pytest.mark.parametrize("modules", [["core"], ["auth"], ["scheduler"], ["queue"], ["rate_limiting", "cache"]])
+@pytest.mark.parametrize("modules", [["core"], ["auth"], ["scheduler"], ["queue"], ["rate_limiting", "cache"], ["notifications"]])
 def test_generated_pyproject_and_requirements_state_the_same_framework_requirement(tmp_path: Path, modules: list[str]) -> None:
     target = _generate(tmp_path, modules)
     requirements = [l for l in (target / "requirements.txt").read_text().splitlines() if l.startswith("fastapi-modular-framework")]

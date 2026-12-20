@@ -223,13 +223,14 @@ def test_optional_integrations_are_not_installed_but_documented() -> None:
     text = render_requirements("Demo", everything)
     runtime, development = split_requirements(text)
     installed = names_of(runtime)
-    for optional in ("redis", "boto3", "firebase-admin", "jinja2"):
+    for optional in ("redis", "boto3", "firebase-admin"):
         assert optional not in installed
+    assert "jinja2" in installed  # D-1: the notifications starter templates need it, so the `templates` extra is installed
     comments = [l for l in text.splitlines() if l.startswith("#   pip install")]
     mentioned = " ".join(comments)
-    for needed, why in (("redis", "CACHE_DRIVER=redis"), ("boto3", "STORAGE_DEFAULT_DISK=s3"),
-                        ("firebase-admin", "PUSH_DRIVER=fcm"), ("Jinja2", "notification templates")):
+    for needed, why in (("redis", "CACHE_DRIVER=redis"), ("boto3", "STORAGE_DEFAULT_DISK=s3"), ("firebase-admin", "PUSH_DRIVER=fcm")):
         assert needed in mentioned and why in mentioned
+    assert "Jinja2" not in mentioned  # installed, so no longer an "optional, not installed" note
     assert not {"pytest", "httpx", "httpx2"} & installed
     assert names_of(development) == {"pytest", "httpx2", "httpx"}
 
@@ -498,3 +499,35 @@ def test_phonenumbers_is_not_declared_or_generated() -> None:
     assert "import phonenumbers" not in sources and "from phonenumbers" not in sources
     everything = resolve_selection(list(MODULE_RUNTIME)).modules
     assert "phonenumbers" not in render_requirements("Demo", everything).lower()
+
+
+# ------------------------------------------------------------------ D-1: notifications starter templates need Jinja2
+def test_d1_notifications_projects_install_the_templates_extra() -> None:
+    from fastapi_modular_framework.cli.generators.requirements import framework_extras, framework_requirement
+
+    assert "templates" in framework_extras(["core", "database", "notifications"])
+    assert framework_requirement("0.1.0", ["core", "database", "notifications"]) == (
+        "fastapi-modular-framework[database,notifications,templates]>=0.1.0,<0.2.0"
+    )
+    assert "jinja2" in names_of(split_requirements("fastapi-modular-framework[notifications,templates]>=0.1.0,<0.2.0\n")[0])
+
+
+@pytest.mark.parametrize("modules", [["database", "auth"], ["cache"], ["queue"], ["scheduler"], ["storage"], ["rate_limiting"]])
+def test_d1_other_modules_do_not_get_the_templates_extra(modules: list[str]) -> None:
+    from fastapi_modular_framework.cli.generators.requirements import framework_extras
+
+    assert "templates" not in framework_extras(resolve_selection(modules).modules)
+
+
+def test_d1_generated_notifications_project_is_consistent_and_ships_its_template(tmp_path: Path) -> None:
+    import tomllib
+
+    target = generate(tmp_path, ["notifications"])
+    text = (target / "requirements.txt").read_text()
+    requirement = [l for l in text.splitlines() if l.startswith("fastapi-modular-framework")]
+    project = tomllib.loads((target / "pyproject.toml").read_text())["project"]["dependencies"]
+    assert requirement == project and len(requirement) == 1
+    assert requirement[0].endswith(">=0.1.0,<0.2.0") and "templates" in requirement[0] and "notifications" in requirement[0]
+    assert "jinja2" in names_of(split_requirements(text)[0])
+    assert list(target.rglob("welcome.html"))  # the template that needs Jinja2 is still generated
+    assert "Jinja2" not in text.split("# Development and tests")[0].replace("fastapi-modular-framework", "")  # no stale optional note
