@@ -76,7 +76,7 @@ revision. A refusal names the table and revisions and changes nothing.
   `users.id` and `roles.id`.
 * Exit codes: `0` success, `2` invalid option or combination (unknown scope, `rollback --scope all`, `--steps` with `--to`), `1` a
   refusal, a declined confirmation or a failed run. Messages never contain credentials, URLs or absolute paths.
-* Not covered here: PostgreSQL and PgBouncer behaviour (the lock, timeouts and transactional rollback are verified in Phase 3.6).
+* PostgreSQL and PgBouncer behaviour (the lock, timeouts and transactional rollback) is verified by the Docker integration gate of Phase 3.6; see `docs/integration-testing.md` and "Running behind PgBouncer" below.
 
 ### Validation: `migrate:check` (Phase 3.5)
 
@@ -142,3 +142,21 @@ a scratch database, or write an `--empty` baseline revision and review it.
   `d1fff457…df64`, the new one is `6074a902…e3ef`). `tests/test_project_requirements.py` pins all seven hashes.
 * `core/security.py` imports `argon2`/`jwt` lazily, so the chain runs without the `auth` extra (0003 only hashes when
   plaintext passwords exist).
+
+
+### Running behind PgBouncer (Phase 3.6)
+
+Verified against PgBouncer 1.26.2 (and a 1.20.1 control) in `pool_mode = transaction`, with PostgreSQL 15, 16 and 18:
+
+* The migration lock is a **transaction-scoped** advisory lock (`pg_advisory_xact_lock`) taken inside the migration transaction, together
+  with `SET LOCAL` timeouts. Both live and die with one server connection's transaction, so they are safe with transaction pooling and
+  never leak to other clients. A *session* advisory lock or a plain `SET` would leak (the gate proves this with negative controls).
+* The lock key is derived from `current_database()`, so a PgBouncer alias name and the real database name use the same lock.
+* Run migrations through the pooler or directly against PostgreSQL; the resulting schema is identical. Direct connections are still the
+  conservative choice for a deploy step. A pool with every server connection busy makes the runner wait at the pooler (before
+  `MIGRATION_LOCK_TIMEOUT` starts) until a connection is free or PgBouncer's own `query_wait_timeout` expires.
+* A killed or terminated server connection fails the run cleanly and the transaction is rolled back; re-run the command.
+* `MIGRATION_DDL_LOCK_TIMEOUT` expiry rolls the scope back as a whole but is reported as a generic `LockNotAvailable` failure (not
+  "Another migration is running").
+* PgBouncer older than 1.21 has no protocol-level prepared-statement support; the gate did not reproduce a failure with 1.20.1, but if
+  you see "prepared statement ... does not exist", set `max_prepared_statements` (1.21+) or add `?prepare_threshold=0` to the URL.

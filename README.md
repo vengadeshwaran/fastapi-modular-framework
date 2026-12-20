@@ -337,6 +337,8 @@ Status: Pending migrations available.
 
 With project migrations configured, `rollback` and `migrate:reset` act on the **project** scope by default (`--scope framework` for the framework; `--to REVISION` for an explicit earlier revision). Framework rollback is blocked in production, and a production project rollback needs `--yes --confirm-revision <target>` (or the typed target). See `docs/migration-packaging.md`.
 
+PostgreSQL and PgBouncer behaviour is tested by an opt-in Docker gate (`python tools/run_integration_tests.py`; plain `pytest tests` never needs Docker). See `docs/integration-testing.md`.
+
 ```bash
 python manage.py rollback            # asks for confirmation, undoes exactly one migration
 python manage.py rollback --yes      # non-interactive

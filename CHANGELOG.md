@@ -3,6 +3,13 @@
 All notable changes are recorded here. The project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 The single version source is `src/fastapi_modular_framework/_version.py`.
 
+## [Unreleased]
+
+### Added
+- Opt-in PostgreSQL / PgBouncer integration gate (`python tools/run_integration_tests.py`, disposable rootless-compatible Docker containers,
+  nothing touches a developer database); plain `pytest tests` stays Docker-free. See `docs/integration-testing.md`.
+- "Running behind PgBouncer" notes in `docs/migration-packaging.md`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

@@ -565,3 +565,630 @@ Running 1 pending migration(s):
   → p2  p2
 ✖ Migration failed: OperationalError (LockNotAvailable)
 
+## LK10 SIGKILL
+lock released 6.1s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## OW1 make:migration output
+✔ Migration created successfully!
+
+Revision: 819dba863c24
+File:
+migrations/versions/2026_12_20_819dba863c24_create_posts.py
+
+⚠ Review the generated migration before applying it; autogenerate cannot detect everything (renames, data changes).
+
+## OW1 migrate:check --models
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-8", "info"]]
+
+## OW5 collision
+✖ Migration pre-flight failed; nothing was changed:
+  - pending project revision p1 creates 'users', a name reserved by the framework or a version table
+Rename or remove the conflicting table (framework table names are reserved), then run the command again.
+
+## OW7 findings
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-6", "error"], ["MC-DB-7", "warning"], ["MC-DB-8", "info"]]
+
+## VC1 read-only role migrate
+Project migrations:
+Running 1 pending migration(s):
+  → p2  t2
+✖ Migration failed: ProgrammingError (InsufficientPrivilege)
+
+## PB0 version
+[('PgBouncer 1.20.1',)]
+
+## PB2 pool during migration
+{'database': 'fmf_test_4448f8f5d11b_41', 'user': 'fmf_test_admin', 'cl_active': 1, 'cl_waiting': 0, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 1, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 0, 'pool_mode': 'transaction'}
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 137, 'classid': 1835578272, 'objid': 1209237004}]
+
+## PB5 plain SET leak
+statement_timeout observed by later clients: ['4321ms', '4321ms', '4321ms', '4321ms', '4321ms', '4321ms']
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB11 pooler KILL
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (ProtocolViolation)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_4448f8f5d11b_52', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 58342, 'pool_mode': 'transaction'}
+
+## PS1 prepared statements, PgBouncer 1.20.1
+raw prepare_threshold=0 loop ok=True [1, 2, 3, 4, 5, 6, 7, 8]
+CLI migrate exit=0
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✔ Migrations completed successfully!
+Project current revision: p1
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## RB4 production framework rollback
+✖ Rolling back the framework migrations is blocked when ENVIRONMENT=production: it can destroy the tables the application and its authentication depend on. Restore a database backup and deploy the previous framework package version instead.
+
+new authorized connections: 0, new DROP statements: 0
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## RB4 production framework rollback
+✖ Rolling back the framework migrations is blocked when ENVIRONMENT=production: it can destroy the tables the application and its authentication depend on. Restore a database backup and deploy the previous framework package version instead.
+
+new authorized connections: 0, new DROP statements: 0
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK10 SIGKILL
+lock released 5.9s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 93, 'classid': 3884780668, 'objid': 1741269336}]
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_1d0ab7b90e52_7', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 18320, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 159, 'classid': 4108988814, 'objid': 2197745724}]
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_1d0ab7b90e52_14', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 16159, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.1s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.1s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.1s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.1s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 256, 'classid': 1690592838, 'objid': 498786748}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 264, 'classid': 1850152750, 'objid': 422863593}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 272, 'classid': 1406405062, 'objid': 2048152046}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 280, 'classid': 3624063376, 'objid': 236785679}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 289, 'classid': 2995329550, 'objid': 3612222380}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 297, 'classid': 2370415366, 'objid': 2667886065}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 305, 'classid': 2818667145, 'objid': 4248601529}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 313, 'classid': 2432917656, 'objid': 3620533721}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 322, 'classid': 646939891, 'objid': 674985762}]
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 330, 'classid': 1730011248, 'objid': 2818059245}]
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_61', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 29677, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_62', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 27797, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_63', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 41948, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_64', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 40797, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_65', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 35696, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_66', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 54184, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_67', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 26564, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_68', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 50057, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_69', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 43715, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB12 exhausted pool
+{'database': 'fmf_test_83c585920b2c_70', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 34829, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+

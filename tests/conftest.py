@@ -40,12 +40,22 @@ def pytest_sessionstart(session: pytest.Session) -> None:
         pytest.exit("Integration gate cannot run:\n  - " + "\n  - ".join(problems), returncode=3)
 
 
+@pytest.fixture(autouse=True)
+def _fmf_rep() -> int:
+    """Repetition index (overridden by parametrization when --fmf-repeat > 1, so every repeat gets fresh fixtures)."""
+    return 0
+
+
+def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
+    count = metafunc.config.getoption("--fmf-repeat", default=1)
+    gate = any(metafunc.definition.get_closest_marker(m) for m in ("postgres", "pgbouncer"))
+    if count > 1 and gate and metafunc.config.getoption("--run-integration"):
+        metafunc.parametrize("_fmf_rep", range(count), ids=[f"rep{i + 1}" for i in range(count)])
+
+
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     gate = [i for i in items if _is_gate(i)]
     if config.getoption("--run-integration"):
-        count = config.getoption("--fmf-repeat")
-        if count > 1:
-            items.extend(item for item in gate for _ in range(count - 1))
         return
     if gate:
         _state["deselected"] = len(gate)
