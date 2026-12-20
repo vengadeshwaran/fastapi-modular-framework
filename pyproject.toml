@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,6 +8,8 @@ dynamic = ["version"]
 description = "A Laravel-inspired modular framework for FastAPI: service providers, a module registry, CLI, queue, scheduler, notifications, storage and project scaffolding."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [{ name = "FastAPI Modular Framework contributors" }]
 keywords = ["fastapi", "framework", "modular", "service-provider", "cli"]
 classifiers = [
@@ -73,4 +75,4 @@ path = "src/fastapi_modular_framework/_version.py"
 packages = ["src/fastapi_modular_framework"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/README.md", "/CHANGELOG.md", "/pyproject.toml"]
+include = ["/src", "/tests", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/pyproject.toml"]

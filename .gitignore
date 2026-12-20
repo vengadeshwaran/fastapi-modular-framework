@@ -30,3 +30,33 @@ __pycache__/
 storage/app/*
 !storage/app/.gitkeep
 public/storage
+
+# Build and distribution artifacts
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+wheels/
+
+# Coverage and test output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Local database files and test-generated temporary files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.tmp
+*.bak
+*.orig
+*.pid
