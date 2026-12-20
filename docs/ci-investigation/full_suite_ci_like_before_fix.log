@@ -1,0 +1,77 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+..............................................sss....................... [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+.............................................................s.......... [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+.....................................................F.................. [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......................................................................s [ 76%]
+.sss.................................................................... [ 78%]
+....................................................................ssss [ 81%]
+s....................................................................... [ 84%]
+....................................................s................... [ 86%]
+........................................................................ [ 89%]
+.......................................................................s [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_g7_normal_generation_leaves_no_temporary_files ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-102/test_g7_normal_generation_leav0')
+
+    def versions_listing(root: Path) -> tuple[list[str], list[str]]:
+        """(suffixes of the entries of ``migrations/versions`` apart from ``.gitkeep`` and the bytecode cache, names inside the cache).
+    
+        Alembic *imports* a revision it has just written; with bytecode writing enabled (the Python default, so on CI) the
+        interpreter then creates ``__pycache__/<revision>.cpython-3XX.pyc`` next to it. That cache directory is not a leftover
+>       of the atomic writer, so it is reported separately (and must hold nothing but ``.pyc`` files).
+        """
+E       AssertionError: assert ['', '.py'] == ['.py']
+E         
+E         At index 0 diff: '' != '.py'
+E         Left contains one more item: '.py'
+E         Use -v to get more diff
+
+tests/test_phase33_generation.py:451: AssertionError
+NOTICE: 56 PostgreSQL/PgBouncer integration tests were NOT run (they need Docker). Run the gate with: python tools/run_integration_tests.py
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cache.py:1111: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_cache.py:1125: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_cache.py:1149: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_phase2_deploy_check.py:150: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_queue.py:794: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_queue.py:834: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_queue.py:848: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_queue.py:861: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1225: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1235: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1247: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1259: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1272: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_scheduler.py:1255: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_storage.py:915: opt-in: set STORAGE_TEST_S3=1 and your own throwaway bucket settings
+1 failed, 2723 passed, 15 skipped, 56 deselected in 390.78s (0:06:30)
+done

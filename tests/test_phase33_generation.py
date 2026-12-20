@@ -443,12 +443,33 @@ def atomic_rename_double(seen: list[tuple[bool, bytes | None]]):  # type: ignore
     return rename
 
 
-def test_g7_normal_generation_leaves_no_temporary_files(tmp_path: Path) -> None:
+def visible_versions(root: Path) -> tuple[list[str], list[str]]:
+    """(suffixes of the entries of ``migrations/versions`` apart from ``.gitkeep`` and the bytecode cache, names inside the cache).
+
+    Alembic *imports* a revision it has just written; with bytecode writing enabled (the Python default, so on CI) the
+    interpreter then creates ``__pycache__/<revision>.cpython-3XX.pyc`` next to it. That cache directory is not a leftover
+    of the atomic writer, so it is reported separately (and must hold nothing but ``.pyc`` files).
+    """
+    versions = root / "migrations" / "versions"
+    entries = [p for p in versions.iterdir() if p.name not in {".gitkeep", "__pycache__"}]
+    cache = versions / "__pycache__"
+    return sorted(p.suffix for p in entries), sorted(p.name for p in cache.iterdir()) if cache.is_dir() else []
+
+
+@pytest.mark.parametrize("write_bytecode", [False, True])
+def test_g7_normal_generation_leaves_no_temporary_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, write_bytecode: bool) -> None:
+    import sys
+
     from fastapi_modular_framework.cli.services import migrations
 
+    monkeypatch.setattr(sys, "dont_write_bytecode", not write_bytecode)  # the result must not depend on PYTHONDONTWRITEBYTECODE
     root, _ = generate_project(tmp_path / "p")
     migrations.create_project_migration(root, "first", empty=True)
-    assert sorted(p.suffix for p in (root / "migrations" / "versions").iterdir() if p.name != ".gitkeep") == [".py"]
+    suffixes, cached = visible_versions(root)
+    assert suffixes == [".py"]  # exactly the revision file: no temporary, partial or extensionless file
+    assert all(name.endswith(".pyc") for name in cached)  # only interpreter bytecode may exist next to it
+    if not write_bytecode:
+        assert cached == []
 
 
 def test_g7_fallback_publishes_the_complete_file_atomically_when_links_are_unavailable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -561,3 +582,21 @@ def test_g7_a_failing_template_leaves_no_temporary_file(tmp_path: Path, monkeypa
     with pytest.raises(migrations.MigrationError) as caught:
         migrations.create_project_migration(root, "first", empty=True)
     assert "hunter2" not in str(caught.value) and versions_listing(root) == before
+
+
+@pytest.mark.parametrize("write_bytecode", [False, True])
+def test_g7_a_failed_generation_leaves_no_revision_or_temporary_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, write_bytecode: bool) -> None:
+    import sys
+
+    from fastapi_modular_framework.cli.services import migrations
+
+    monkeypatch.setattr(sys, "dont_write_bytecode", not write_bytecode)
+    root, _ = generate_project(tmp_path / "p")
+
+    def explode(temporary: Path, destination: Path) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(migrations, "_publish_exclusive", explode)
+    with pytest.raises(migrations.MigrationError):
+        migrations.create_project_migration(root, "first", empty=True)
+    assert visible_versions(root) == ([], [])  # no revision, no partial file, no extensionless leftover, no bytecode

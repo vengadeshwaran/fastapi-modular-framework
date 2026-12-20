@@ -1,0 +1,57 @@
+$ env -u PYTHONDONTWRITEBYTECODE venv/bin/python -m pytest tests/test_phase33_generation.py -v -p no:cacheprovider
+PYTHONDONTWRITEBYTECODE unset; sys.dont_write_bytecode = False
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning/venv/bin/python
+rootdir: /home/vengadeshwaran-g/Projects/personal/FastAPI/fastapi-learning
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 45 items
+
+tests/test_phase33_generation.py::test_m1_models_are_discovered_without_a_manual_import PASSED [  2%]
+tests/test_phase33_generation.py::test_m2_make_model_appends_its_import_only_with_the_marker PASSED [  4%]
+tests/test_phase33_generation.py::test_m3_a_user_edited_models_init_is_never_modified PASSED [  6%]
+tests/test_phase33_generation.py::test_m3b_a_missing_models_init_is_not_created PASSED [  8%]
+tests/test_phase33_generation.py::test_m4_nested_model_packages_are_discovered PASSED [ 11%]
+tests/test_phase33_generation.py::test_m6_a_broken_model_module_is_reported_by_name_without_traceback PASSED [ 13%]
+tests/test_phase33_generation.py::test_m9_m10_duplicate_registration_is_actionable PASSED [ 15%]
+tests/test_phase33_generation.py::test_m11_a_project_model_named_like_a_framework_table_is_rejected PASSED [ 17%]
+tests/test_phase33_generation.py::test_m12_framework_model_packages_stay_lazy PASSED [ 20%]
+tests/test_phase33_generation.py::test_m13_make_crud_has_no_migration_side_effects PASSED [ 22%]
+tests/test_phase33_generation.py::test_i1_first_make_migration_initialises_an_existing_project PASSED [ 24%]
+tests/test_phase33_generation.py::test_g2_empty_works_offline_and_in_an_uninitialised_project PASSED [ 26%]
+tests/test_phase33_generation.py::test_f1_a_foreign_migrations_directory_blocks_make_migration PASSED [ 28%]
+tests/test_phase33_generation.py::test_f5_configured_but_missing_is_an_error_not_a_reinitialisation PASSED [ 31%]
+tests/test_phase33_generation.py::test_l9_failed_autogenerate_leaves_no_revision_and_no_skeleton PASSED [ 33%]
+tests/test_phase33_generation.py::test_i8_a_failure_after_initialisation_restores_the_original_project PASSED [ 35%]
+tests/test_phase33_generation.py::test_g3_g4_g8_g9_naming_and_duplicates PASSED [ 37%]
+tests/test_phase33_generation.py::test_g5_invalid_messages[] PASSED      [ 40%]
+tests/test_phase33_generation.py::test_g5_invalid_messages[message1] PASSED [ 42%]
+tests/test_phase33_generation.py::test_g5_invalid_messages[../x] PASSED  [ 44%]
+tests/test_phase33_generation.py::test_g5_invalid_messages[a;b] PASSED   [ 46%]
+tests/test_phase33_generation.py::test_g5_invalid_messages[a b$] PASSED  [ 48%]
+tests/test_phase33_generation.py::test_g6_revision_id_collisions_are_retried PASSED [ 51%]
+tests/test_phase33_generation.py::test_o10_o11_o12_guards PASSED         [ 53%]
+tests/test_phase33_generation.py::test_o1_fk_to_users_stamps_the_framework_requirement PASSED [ 55%]
+tests/test_phase33_generation.py::test_o2_fk_to_roles_requires_0004 PASSED [ 57%]
+tests/test_phase33_generation.py::test_o3_o4_foreign_key_contract_is_enforced_before_writing PASSED [ 60%]
+tests/test_phase33_generation.py::test_o5_framework_unknown_and_version_tables_are_invisible PASSED [ 62%]
+tests/test_phase33_generation.py::test_o6_o8_removed_models_never_produce_a_drop_table PASSED [ 64%]
+tests/test_phase33_generation.py::test_o7_column_changes_only_for_owned_tables PASSED [ 66%]
+tests/test_phase33_generation.py::test_g10_g11_existing_project_tables_without_history_are_refused PASSED [ 68%]
+tests/test_phase33_generation.py::test_e2_secrets_never_appear_in_output PASSED [ 71%]
+tests/test_phase33_generation.py::test_g7_a_target_appearing_just_before_publication_is_never_overwritten PASSED [ 73%]
+tests/test_phase33_generation.py::test_g7_the_race_in_autogenerate_mode_is_equally_safe PASSED [ 75%]
+tests/test_phase33_generation.py::test_g7_normal_generation_leaves_no_temporary_files[False] PASSED [ 77%]
+tests/test_phase33_generation.py::test_g7_normal_generation_leaves_no_temporary_files[True] PASSED [ 80%]
+tests/test_phase33_generation.py::test_g7_fallback_publishes_the_complete_file_atomically_when_links_are_unavailable PASSED [ 82%]
+tests/test_phase33_generation.py::test_g7_fallback_refuses_to_replace_an_existing_destination PASSED [ 84%]
+tests/test_phase33_generation.py::test_g7_fallback_collision_during_generation_is_reported_and_cleaned_up PASSED [ 86%]
+tests/test_phase33_generation.py::test_g7_without_any_atomic_no_replace_strategy_nothing_is_written PASSED [ 88%]
+tests/test_phase33_generation.py::test_g7_a_failure_inside_the_fallback_removes_the_temporary_file PASSED [ 91%]
+tests/test_phase33_generation.py::test_g7_the_real_platform_rename_never_replaces_and_publishes_the_whole_file PASSED [ 93%]
+tests/test_phase33_generation.py::test_g7_a_failing_template_leaves_no_temporary_file PASSED [ 95%]
+tests/test_phase33_generation.py::test_g7_a_failed_generation_leaves_no_revision_or_temporary_file[False] PASSED [ 97%]
+tests/test_phase33_generation.py::test_g7_a_failed_generation_leaves_no_revision_or_temporary_file[True] PASSED [100%]
+
+======================== 45 passed in 80.79s (0:01:20) =========================
+exit=0
