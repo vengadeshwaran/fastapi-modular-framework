@@ -1,0 +1,261 @@
+# Publish fastapi-modular-framework to TestPyPI through Trusted Publishing (OIDC). There is no API token and no repository secret.
+#
+# Runs ONLY when started by hand (workflow_dispatch) from `main`. It never runs on push, pull_request, tag or release events.
+#   1. build   – checks the dispatch, then builds the wheel and sdist from the APPROVED commit. It runs twine check
+#                --strict and the licence check, and uploads one artifact. Permissions are contents: read only.
+#   2. publish – waits for approval of the `testpypi` GitHub environment (required reviewer, `main` only). It downloads
+#                exactly that artifact and re-checks names and SHA-256 digests, then uploads with pypa/gh-action-pypi-publish.
+#                This is the only job with id-token: write.
+#
+# The approved source commit and version are fixed below. Publishing another commit or version needs a reviewed change
+# to this file. Every action is pinned to a full commit SHA (see STEP_11_3_WORKFLOW_REVIEW.md).
+name: Publish to TestPyPI (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Full 40-character commit SHA to publish (must equal the approved commit)"
+        required: true
+        type: string
+
+permissions: {} # nothing by default; each job states what it needs
+
+concurrency:
+  group: publish-testpypi
+  cancel-in-progress: false # never cancel a publish that is in progress
+
+env:
+  APPROVED_SHA: 1b691465fbd674cc602e305509de8fdb3b2b15a9
+  EXPECTED_VERSION: "0.1.0"
+  EXPECTED_REPOSITORY: vengadeshwaran/fastapi-modular-framework
+  WHEEL_NAME: fastapi_modular_framework-0.1.0-py3-none-any.whl
+  SDIST_NAME: fastapi_modular_framework-0.1.0.tar.gz
+
+defaults:
+  run:
+    shell: bash # bash --noprofile --norc -eo pipefail
+
+jobs:
+  build:
+    name: Build and verify distributions (no publish rights)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+      wheel-sha256: ${{ steps.digests.outputs.wheel-sha256 }}
+      sdist-sha256: ${{ steps.digests.outputs.sdist-sha256 }}
+    steps:
+      - name: Verify the dispatch (repository, workflow ref, requested commit)
+        env:
+          INPUT_SHA: ${{ inputs.commit_sha }} # passed via env, never interpolated into the script
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          REPOSITORY: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$EVENT" == "workflow_dispatch" ]] || fail "event is '$EVENT', expected workflow_dispatch"
+          [[ "$REPOSITORY" == "$EXPECTED_REPOSITORY" ]] || fail "repository is '$REPOSITORY', expected $EXPECTED_REPOSITORY"
+          [[ "$REF" == "refs/heads/main" ]] || fail "workflow ref is '$REF', expected refs/heads/main"
+          expected_workflow_ref="$EXPECTED_REPOSITORY/.github/workflows/publish-testpypi.yml@refs/heads/main"
+          [[ "$WORKFLOW_REF" == "$expected_workflow_ref" ]] || fail "workflow_ref is '$WORKFLOW_REF', expected $expected_workflow_ref"
+          [[ "$INPUT_SHA" =~ ^[0-9a-f]{40}$ ]] || fail "commit_sha must be a full lowercase 40-character SHA"
+          [[ "$INPUT_SHA" == "$APPROVED_SHA" ]] || fail "commit_sha $INPUT_SHA is not the approved commit $APPROVED_SHA"
+          echo "Dispatch verified: $INPUT_SHA from $WORKFLOW_REF"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.APPROVED_SHA }} # the verified constant, not the raw input
+          fetch-depth: 0 # full history, so the ancestry checks below can run
+          persist-credentials: false
+
+      - name: Verify the checked-out source
+        env:
+          WORKFLOW_SHA: ${{ github.sha }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          head="$(git rev-parse HEAD)"
+          [[ "$head" == "$APPROVED_SHA" ]] || fail "HEAD is $head, expected $APPROVED_SHA"
+          [[ -z "$(git status --porcelain)" ]] || fail "working tree is not clean"
+          git merge-base --is-ancestor "$APPROVED_SHA" origin/main || fail "$APPROVED_SHA is not on origin/main"
+          git merge-base --is-ancestor "$APPROVED_SHA" "$WORKFLOW_SHA" || fail "workflow commit $WORKFLOW_SHA does not descend from $APPROVED_SHA"
+          version="$(sed -nE 's/^__version__ = "([^"]+)"$/\1/p' src/fastapi_modular_framework/_version.py)"
+          [[ "$version" == "$EXPECTED_VERSION" ]] || fail "_version.py says '$version', expected $EXPECTED_VERSION"
+          {
+            echo "## Source verification"
+            echo "| Item | Value |"
+            echo "| --- | --- |"
+            echo "| Built commit (approved) | \`$head\` |"
+            echo "| Workflow commit (\`main\`) | \`$WORKFLOW_SHA\` |"
+            echo "| Framework version | \`$version\` |"
+            echo "| Commit date | $(git log -1 --format=%cI) |"
+            echo ""
+            echo "Files changed between the approved commit and the workflow commit (informational, not built):"
+            echo '```'
+            git diff --name-only "$APPROVED_SHA" "$WORKFLOW_SHA" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          # No dependency cache in a publishing workflow (avoids cache poisoning).
+
+      - name: Install build tools (pinned)
+        run: |
+          python -m pip install --upgrade pip
+          pip install "build==1.6.1" "twine==7.0.0"
+          python --version
+          pip list
+
+      - name: Build wheel and sdist
+        run: |
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          python -m build
+
+      - name: Verify archive names
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          ls -l dist
+          actual="$(cd dist && find . -mindepth 1 -printf '%P\n' | sort | tr '\n' ' ')"
+          expected="$(printf '%s\n' "$WHEEL_NAME" "$SDIST_NAME" | sort | tr '\n' ' ')"
+          [[ "$actual" == "$expected" ]] || fail "dist/ contains '$actual', expected '$expected'"
+
+      - name: twine check
+        run: python -m twine check --strict dist/*
+
+      - name: LICENSE and Apache-2.0 metadata in both archives
+        run: python tools/check_dist_license.py dist
+
+      - name: Verify name and version in the metadata of both archives
+        run: |
+          python - <<'PY'
+          import os, sys, tarfile, zipfile
+          from email.parser import Parser
+          expected = ("fastapi-modular-framework", os.environ["EXPECTED_VERSION"])
+          with zipfile.ZipFile(f"dist/{os.environ['WHEEL_NAME']}") as wheel:
+              wheel_meta = wheel.read(next(n for n in wheel.namelist() if n.endswith(".dist-info/METADATA"))).decode()
+          sdist_name = os.environ["SDIST_NAME"]
+          with tarfile.open(f"dist/{sdist_name}") as sdist:
+              sdist_meta = sdist.extractfile(f"{sdist_name.removesuffix('.tar.gz')}/PKG-INFO").read().decode()
+          problems = []
+          for label, text in (("wheel", wheel_meta), ("sdist", sdist_meta)):
+              meta = Parser().parsestr(text)
+              found = (meta["Name"], meta["Version"])
+              print(f"{label}: Name={found[0]} Version={found[1]} License-Expression={meta['License-Expression']}")
+              if found != expected:
+                  problems.append(f"{label} metadata is {found}, expected {expected}")
+          for problem in problems:
+              print(f"::error::{problem}")
+          sys.exit(1 if problems else 0)
+          PY
+
+      - name: Record SHA-256 digests
+        id: digests
+        run: |
+          wheel_sha="$(sha256sum "dist/$WHEEL_NAME" | cut -d' ' -f1)"
+          sdist_sha="$(sha256sum "dist/$SDIST_NAME" | cut -d' ' -f1)"
+          echo "wheel-sha256=$wheel_sha" >> "$GITHUB_OUTPUT"
+          echo "sdist-sha256=$sdist_sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Built distributions"
+            echo "| File | SHA-256 | Size (bytes) |"
+            echo "| --- | --- | --- |"
+            echo "| \`$WHEEL_NAME\` | \`$wheel_sha\` | $(stat -c %s "dist/$WHEEL_NAME") |"
+            echo "| \`$SDIST_NAME\` | \`$sdist_sha\` | $(stat -c %s "dist/$SDIST_NAME") |"
+            echo ""
+            echo "twine check --strict, the licence check and the metadata check passed."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload distributions artifact
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: testpypi-dist-${{ env.EXPECTED_VERSION }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Artifact summary
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          [[ -n "$ARTIFACT_ID" && -n "$ARTIFACT_DIGEST" ]] || { echo "::error::upload-artifact returned no id or digest"; exit 1; }
+          {
+            echo "## Artifact"
+            echo "| Item | Value |"
+            echo "| --- | --- |"
+            echo "| Artifact id | \`$ARTIFACT_ID\` |"
+            echo "| Artifact digest | \`$ARTIFACT_DIGEST\` |"
+            echo ""
+            echo "The publish job downloads this artifact id only. It waits for approval of the \`testpypi\` environment."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish to TestPyPI (environment approval required)
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/fastapi-modular-framework/0.1.0/
+    permissions:
+      id-token: write # Trusted Publishing (OIDC) and attestations; the only permission in this job
+    steps:
+      - name: Download the build job's artifact (by id, digest-checked)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: dist/
+          digest-mismatch: error
+
+      - name: Verify the downloaded files against the build job
+        env:
+          WHEEL_SHA256: ${{ needs.build.outputs.wheel-sha256 }}
+          SDIST_SHA256: ${{ needs.build.outputs.sdist-sha256 }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          ls -lR dist
+          actual="$(cd dist && find . -mindepth 1 -printf '%P\n' | sort | tr '\n' ' ')"
+          expected="$(printf '%s\n' "$WHEEL_NAME" "$SDIST_NAME" | sort | tr '\n' ' ')"
+          [[ "$actual" == "$expected" ]] || fail "dist/ contains '$actual', expected '$expected'"
+          [[ "$WHEEL_SHA256" =~ ^[0-9a-f]{64}$ && "$SDIST_SHA256" =~ ^[0-9a-f]{64}$ ]] || fail "missing digests from the build job"
+          echo "$WHEEL_SHA256  dist/$WHEEL_NAME" | sha256sum --check --strict
+          echo "$SDIST_SHA256  dist/$SDIST_NAME" | sha256sum --check --strict
+
+      - name: Publish to TestPyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          packages-dir: dist/
+          verify-metadata: true
+          skip-existing: false
+          print-hash: true
+          attestations: true
+
+      - name: Publish summary
+        if: always()
+        env:
+          OUTCOME: ${{ job.status }}
+          WHEEL_SHA256: ${{ needs.build.outputs.wheel-sha256 }}
+          SDIST_SHA256: ${{ needs.build.outputs.sdist-sha256 }}
+        run: |
+          {
+            echo "## TestPyPI publish: $OUTCOME"
+            echo "| File | SHA-256 |"
+            echo "| --- | --- |"
+            echo "| \`$WHEEL_NAME\` | \`$WHEEL_SHA256\` |"
+            echo "| \`$SDIST_NAME\` | \`$SDIST_SHA256\` |"
+            echo ""
+            echo "Source commit \`$APPROVED_SHA\`, version $EXPECTED_VERSION."
+            echo "Project: https://test.pypi.org/project/fastapi-modular-framework/$EXPECTED_VERSION/"
+            echo "Compare these digests with the digests TestPyPI shows for each file."
+          } >> "$GITHUB_STEP_SUMMARY"
