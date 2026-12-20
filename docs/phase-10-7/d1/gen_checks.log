@@ -1,0 +1,116 @@
+### manage.py migrate
+Running 7 pending migration(s):
+  → 0001_create_users  create users table
+  → 0002_rename_password_hash  rename password to password_hash and drop redundant pk index
+  → 0003_hash_plaintext_passwords  hash existing plaintext passwords with Argon2id
+  → 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+  → 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  → 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  → 0007_create_notifications_table  create notifications table (database notification channel)
+Project migrations: nothing to migrate (current revision: base).
+✔ Migrations completed successfully!
+Framework current revision: 0007_create_notifications_table
+Project current revision: base
+rc=0
+### manage.py health
+Framework Health Check
+
+[OK] Python Environment (Python 3.14.4)
+[OK] Configuration (Environment: development)
+[OK] Dependencies (10 active module(s))
+[OK] Project Structure
+[OK] Framework Components
+[OK] Database Connection (SQLite)
+[OK] Alembic Configuration (7 migration(s))
+[OK] Migration Status (Up to date (framework and project))
+
+Overall Status: HEALTHY
+rc=0
+### manage.py notification:check
+Notification Check
+
+Enabled: yes
+Default channel: database
+Queue: disabled
+Delivery timeout: 15s  Max payload: 65536 bytes
+Mail: driver=off
+SMS: driver=off  Push: driver=off
+Channel database: OK
+
+✔ All checks passed.
+rc=0
+### manage.py notification:channels
+Channels (1):
+  database  driver=sqlalchemy  (default)
+Registered notifications (0):
+Delivery: sent immediately by default
+rc=0
+### manage.py cache:check
+Cache Check
+
+Driver: memory
+Prefix: fastapi_learning
+Default TTL: 300s
+Connection: OK
+
+Overall Status: HEALTHY
+rc=0
+### manage.py queue:check
+Queue Check
+
+Enabled: yes
+Driver: database
+Default queue: default
+Connection: OK
+Queue 'default': ready=0 delayed=0 reserved=0
+Failed jobs: 0
+Registered jobs: 4
+
+Overall Status: HEALTHY
+rc=0
+### manage.py schedule:check
+Scheduler Check
+
+Enabled: yes
+Timezone: UTC
+Lock driver: database
+History: enabled (retention 30 days)
+Cron library: OK
+Lock backend: OK
+History store: OK
+Tasks: 0 (0 enabled, 0 queued)
+
+Overall Status: HEALTHY
+rc=0
+### manage.py storage:check
+Storage Check
+
+Enabled: yes
+Default disk: local
+Max file size: 10485760 bytes
+Allowed extensions: any (executables blocked)
+Allowed MIME types: any
+Disk local: OK
+Disk public: OK
+
+✔ All checks passed.
+rc=0
+### manage.py rate-limit:check
+
+Enabled: yes
+Driver: memory
+Global policy: 100 requests per 60s (token bucket)
+On backend failure: fail-open (allow)
+Trusted proxies: 0 configured
+Excluded paths: /api/v1/health, /docs, /redoc, /openapi.json
+⚠ memory driver: limits are per process; use RATE_LIMIT_DRIVER=redis with several workers or servers.
+Policies: api, login, upload; rules: 2
+Driver memory: OK
+
+✔ All checks passed.
+rc=0
+### template render
+['directory', 'max_context_bytes', 'render']
+### project tests
+......                                                                   [100%]
+6 passed in 0.75s

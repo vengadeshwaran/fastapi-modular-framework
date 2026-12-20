@@ -1,0 +1,65 @@
+✔ Project 'All Mods' created.
+
+Location: /home/vengadeshwaran-g/fmf-fresh-clone-test/d1/proj/all-mods
+Modules: core, database, auth, cache, queue, scheduler, notifications, storage, rate_limiting, events
+Files:
+  all-mods/.env.example
+  all-mods/.gitignore
+  all-mods/README.md
+  all-mods/all_mods/__init__.py
+  all-mods/all_mods/api/__init__.py
+  all-mods/all_mods/api/router.py
+  all-mods/all_mods/api/routes/__init__.py
+  all-mods/all_mods/api/routes/health.py
+  all-mods/all_mods/main.py
+  all-mods/all_mods/models/__init__.py
+  all-mods/all_mods/modules/__init__.py
+  all-mods/all_mods/modules/auth/README.md
+  all-mods/all_mods/modules/auth/__init__.py
+  all-mods/all_mods/modules/auth/dependencies.py
+  all-mods/all_mods/modules/cache/README.md
+  all-mods/all_mods/modules/cache/__init__.py
+  all-mods/all_mods/modules/events/README.md
+  all-mods/all_mods/modules/events/__init__.py
+  all-mods/all_mods/modules/events/events/__init__.py
+  all-mods/all_mods/modules/events/listeners/__init__.py
+  all-mods/all_mods/modules/notifications/README.md
+  all-mods/all_mods/modules/notifications/__init__.py
+  all-mods/all_mods/modules/notifications/templates/welcome.html
+  all-mods/all_mods/modules/notifications/templates/welcome.txt
+  all-mods/all_mods/modules/queue/README.md
+  all-mods/all_mods/modules/queue/__init__.py
+  all-mods/all_mods/modules/queue/jobs/__init__.py
+  all-mods/all_mods/modules/rate_limiting/README.md
+  all-mods/all_mods/modules/rate_limiting/__init__.py
+  all-mods/all_mods/modules/scheduler/README.md
+  all-mods/all_mods/modules/scheduler/__init__.py
+  all-mods/all_mods/modules/scheduler/tasks/__init__.py
+  all-mods/all_mods/modules/storage/README.md
+  all-mods/all_mods/modules/storage/__init__.py
+  all-mods/all_mods/providers/__init__.py
+  all-mods/all_mods/providers/events.py
+  all-mods/all_mods/providers/notifications.py
+  all-mods/all_mods/providers/queue.py
+  all-mods/all_mods/providers/rate_limiting.py
+  all-mods/all_mods/providers/scheduler.py
+  all-mods/config/__init__.py
+  all-mods/config/settings.py
+  all-mods/manage.py
+  all-mods/migrations/.fastapi-modular-migrations
+  all-mods/migrations/README.md
+  all-mods/migrations/env.py
+  all-mods/migrations/script.py.mako
+  all-mods/migrations/versions/.gitkeep
+  all-mods/pyproject.toml
+  all-mods/requirements.txt
+  all-mods/tests/__init__.py
+  all-mods/tests/test_health.py
+  all-mods/tests/test_modules.py
+
+Next steps:
+  cd /home/vengadeshwaran-g/fmf-fresh-clone-test/d1/proj/all-mods
+  python -m venv venv && source venv/bin/activate
+  pip install -r requirements.txt   # installs the framework from its package index
+  cp .env.example .env
+  uvicorn all_mods.main:app --reload
