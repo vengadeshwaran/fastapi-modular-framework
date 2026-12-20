@@ -246,3 +246,322 @@ Running 1 pending migration(s):
 ## LK10 SIGKILL
 lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
 
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## OW1 make:migration output
+✔ Migration created successfully!
+
+Revision: 0109fba15b06
+File:
+migrations/versions/2026_12_20_0109fba15b06_create_posts.py
+
+⚠ Review the generated migration before applying it; autogenerate cannot detect everything (renames, data changes).
+
+## OW1 migrate:check --models
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-8", "info"]]
+
+## OW5 collision
+✖ Migration pre-flight failed; nothing was changed:
+  - pending project revision p1 creates 'users', a name reserved by the framework or a version table
+Rename or remove the conflicting table (framework table names are reserved), then run the command again.
+
+## OW7 findings
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-6", "error"], ["MC-DB-7", "warning"], ["MC-DB-8", "info"]]
+
+## VC1 read-only role migrate
+Project migrations:
+Running 1 pending migration(s):
+  → p2  t2
+✖ Migration failed: ProgrammingError (InsufficientPrivilege)
+
+## PB0 version
+[('PgBouncer 1.26.2',)]
+
+## PB2 pool during migration
+{'database': 'fmf_test_fc2427e19daa_41', 'user': 'fmf_test_admin', 'cl_active': 1, 'cl_waiting': 0, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 1, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 0, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 137, 'classid': 60205578, 'objid': 2981412791}]
+
+## PB5 plain SET leak
+statement_timeout observed by later clients: ['4321ms', '4321ms', '4321ms', '4321ms', '4321ms', '4321ms']
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB11 pooler KILL
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (ProtocolViolation)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_fc2427e19daa_52', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 115682, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PS1 prepared statements, PgBouncer 1.26.2
+raw prepare_threshold=0 loop ok=True [1, 2, 3, 4, 5, 6, 7, 8]
+CLI migrate exit=0
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✔ Migrations completed successfully!
+Project current revision: p1
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## RB3 framework rollback
+Scope: framework
+Current revision: 0007_create_notifications_table
+Target revision: 0006_create_scheduler_tables
+Rolling back 1 migration(s) to: 0006_create_scheduler_tables
+  ← 0007_create_notifications_table  create notifications table (database notification channel)
+⚠ Rolling back can permanently delete data stored by those migrations.
+✔ Rollback completed successfully!
+Current revision: 0006_create_scheduler_tables
+
+## RB4 production framework rollback
+✖ Rolling back the framework migrations is blocked when ENVIRONMENT=production: it can destroy the tables the application and its authentication depend on. Restore a database backup and deploy the previous framework package version instead.
+
+new authorized connections: 0, new DROP statements: 0
+
+## RB5 irreversible 0003
+✖ Rollback refused; nothing was changed:
+  - Irreversible migration(s) in this range: 0003_hash_plaintext_passwords. Their downgrade cannot run, so the operation would fail part-way.
+
+## RB7 framework rollback with dependent project FK
+exit=1
+Scope: framework
+Current revision: 0007_create_notifications_table
+Target revision: 0003_hash_plaintext_passwords
+Rolling back 4 migration(s) to: 0003_hash_plaintext_passwords
+  ← 0007_create_notifications_table  create notifications table (database notification channel)
+  ← 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  ← 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  ← 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ Rollback failed: InternalError (DependentObjectsStillExist)
+Current revision: 0007_create_notifications_table
+The failed scope was rolled back as a whole.
+
+## MX8 partial failure report
+Framework migrations:
+Running 7 pending migration(s):
+  → 0001_create_users  create users table
+  → 0002_rename_password_hash  rename password to password_hash and drop redundant pk index
+  → 0003_hash_plaintext_passwords  hash existing plaintext passwords with Argon2id
+  → 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+  → 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  → 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  → 0007_create_notifications_table  create notifications table (database notification channel)
+Project migrations:
+Running 2 pending migration(s):
+  → p1  first
+  → p2  halfway
+✖ Migration did not complete.
+  Framework: applied base -> 0007_create_notifications_table  (current: 0007_create_notifications_table)
+  Project: FAILED - Migration failed: DataError (DivisionByZero)  (current: base)
+  Not run: -
+The framework migrations stay applied; fix the project migration and run 'python manage.py migrate --scope project'.
+The failed scope was rolled back as a whole.
+
+## MX14 role without DDL
+Running 7 pending migration(s):
+  → 0001_create_users  create users table
+  → 0002_rename_password_hash  rename password to password_hash and drop redundant pk index
+  → 0003_hash_plaintext_passwords  hash existing plaintext passwords with Argon2id
+  → 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+  → 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  → 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  → 0007_create_notifications_table  create notifications table (database notification channel)
+✖ Migration failed: ProgrammingError (InsufficientPrivilege)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## LK10 SIGKILL
+lock released 6.0s after SIGKILL (revision sleeps 6s; client_connection_check_interval is the server default)
+
+## LK11 connection loss
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## OW1 make:migration output
+✔ Migration created successfully!
+
+Revision: 22ede15191fd
+File:
+migrations/versions/2026_12_20_22ede15191fd_create_posts.py
+
+⚠ Review the generated migration before applying it; autogenerate cannot detect everything (renames, data changes).
+
+## OW1 migrate:check --models
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-8", "info"]]
+
+## OW5 collision
+✖ Migration pre-flight failed; nothing was changed:
+  - pending project revision p1 creates 'users', a name reserved by the framework or a version table
+Rename or remove the conflicting table (framework table names are reserved), then run the command again.
+
+## OW7 findings
+[["MC-CHN-7", "info"], ["MC-DB-5", "info"], ["MC-DB-5", "info"], ["MC-DB-6", "error"], ["MC-DB-7", "warning"], ["MC-DB-8", "info"]]
+
+## VC1 read-only role migrate
+Project migrations:
+Running 1 pending migration(s):
+  → p2  t2
+✖ Migration failed: ProgrammingError (InsufficientPrivilege)
+
+## PB0 version
+[('PgBouncer 1.26.2',)]
+
+## PB2 pool during migration
+{'database': 'fmf_test_bdd279c7c76f_41', 'user': 'fmf_test_admin', 'cl_active': 1, 'cl_waiting': 0, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 1, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 0, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PB4 leaked session lock
+still held after the client disconnected: [{'granted': True, 'pid': 147, 'classid': 1877790549, 'objid': 690655740}]
+
+## PB5 plain SET leak
+statement_timeout observed by later clients: ['4321ms', '4321ms', '4321ms', '4321ms', '4321ms', '4321ms']
+
+## PB7 DDL timeout through the pooler
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+
+## PB10 backend terminated
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (AdminShutdown)
+
+## PB11 pooler KILL
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✖ Migration failed: OperationalError (ProtocolViolation)
+
+## PB12 exhausted pool
+{'database': 'fmf_test_bdd279c7c76f_52', 'user': 'fmf_test_admin', 'cl_active': 2, 'cl_waiting': 1, 'cl_active_cancel_req': 0, 'cl_waiting_cancel_req': 0, 'sv_active': 2, 'sv_active_cancel': 0, 'sv_being_canceled': 0, 'sv_idle': 0, 'sv_used': 0, 'sv_tested': 0, 'sv_login': 0, 'maxwait': 0, 'maxwait_us': 32044, 'pool_mode': 'transaction', 'load_balance_hosts': None}
+
+## PS1 prepared statements, PgBouncer 1.26.2
+raw prepare_threshold=0 loop ok=True [1, 2, 3, 4, 5, 6, 7, 8]
+CLI migrate exit=0
+Project migrations:
+Running 1 pending migration(s):
+  → p1  t1
+✔ Migrations completed successfully!
+Project current revision: p1
+
+## CC5 rollback queued behind migrate
+exit=1
+Scope: project
+Current revision: p1
+Target revision: base
+Rolling back 1 migration(s) to: base
+  ← p1  t1
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ The database changed while waiting for the migration lock (it is now at p2). Nothing was changed; run the command again.
+Current revision: p2
+The failed scope was rolled back as a whole.
+
+## RB3 framework rollback
+Scope: framework
+Current revision: 0007_create_notifications_table
+Target revision: 0006_create_scheduler_tables
+Rolling back 1 migration(s) to: 0006_create_scheduler_tables
+  ← 0007_create_notifications_table  create notifications table (database notification channel)
+⚠ Rolling back can permanently delete data stored by those migrations.
+✔ Rollback completed successfully!
+Current revision: 0006_create_scheduler_tables
+
+## RB4 production framework rollback
+✖ Rolling back the framework migrations is blocked when ENVIRONMENT=production: it can destroy the tables the application and its authentication depend on. Restore a database backup and deploy the previous framework package version instead.
+
+new authorized connections: 0, new DROP statements: 0
+
+## RB5 irreversible 0003
+✖ Rollback refused; nothing was changed:
+  - Irreversible migration(s) in this range: 0003_hash_plaintext_passwords. Their downgrade cannot run, so the operation would fail part-way.
+
+## RB7 framework rollback with dependent project FK
+exit=1
+Scope: framework
+Current revision: 0007_create_notifications_table
+Target revision: 0003_hash_plaintext_passwords
+Rolling back 4 migration(s) to: 0003_hash_plaintext_passwords
+  ← 0007_create_notifications_table  create notifications table (database notification channel)
+  ← 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  ← 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  ← 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+⚠ Rolling back can permanently delete data stored by those migrations.
+✖ Rollback failed: InternalError (DependentObjectsStillExist)
+Current revision: 0007_create_notifications_table
+The failed scope was rolled back as a whole.
+
+## MX8 partial failure report
+Framework migrations:
+Running 7 pending migration(s):
+  → 0001_create_users  create users table
+  → 0002_rename_password_hash  rename password to password_hash and drop redundant pk index
+  → 0003_hash_plaintext_passwords  hash existing plaintext passwords with Argon2id
+  → 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+  → 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  → 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  → 0007_create_notifications_table  create notifications table (database notification channel)
+Project migrations:
+Running 2 pending migration(s):
+  → p1  first
+  → p2  halfway
+✖ Migration did not complete.
+  Framework: applied base -> 0007_create_notifications_table  (current: 0007_create_notifications_table)
+  Project: FAILED - Migration failed: DataError (DivisionByZero)  (current: base)
+  Not run: -
+The framework migrations stay applied; fix the project migration and run 'python manage.py migrate --scope project'.
+The failed scope was rolled back as a whole.
+
+## MX14 role without DDL
+Running 7 pending migration(s):
+  → 0001_create_users  create users table
+  → 0002_rename_password_hash  rename password to password_hash and drop redundant pk index
+  → 0003_hash_plaintext_passwords  hash existing plaintext passwords with Argon2id
+  → 0004_rbac_refresh_tokens  add rbac roles, user_roles, and refresh_tokens tables
+  → 0005_create_queue_tables  create queued_jobs and failed_jobs tables (database queue driver)
+  → 0006_create_scheduler_tables  create scheduler_locks and scheduler_runs tables (database lock backend and history)
+  → 0007_create_notifications_table  create notifications table (database notification channel)
+✖ Migration failed: ProgrammingError (InsufficientPrivilege)
+
+## LK5 DDL lock timeout message
+Project migrations:
+Running 1 pending migration(s):
+  → p2  p2
+✖ Migration failed: OperationalError (LockNotAvailable)
+

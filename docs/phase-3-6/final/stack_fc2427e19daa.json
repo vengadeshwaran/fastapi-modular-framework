@@ -1,0 +1,8 @@
+{
+  "run_id": "fc2427e19daa",
+  "postgres_image": "postgres:15-bookworm@sha256:d779f60c7ab018259d986f11f14f5ab741e76f94d2d8781019d1b946bb4bd4f7",
+  "postgres_version": "PostgreSQL 15.20 (Debian 15.20-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "docker": "29.10.0",
+  "pgbouncer": "PgBouncer 1.26.2",
+  "pgbouncer_image": "fmf_test_pgbouncer:1.26.2"
+}

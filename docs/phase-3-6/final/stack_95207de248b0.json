@@ -1,0 +1,6 @@
+{
+  "run_id": "95207de248b0",
+  "postgres_image": "postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0",
+  "postgres_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "docker": "29.10.0"
+}
