@@ -1,0 +1,22 @@
+# Dependabot version updates (opt-in file; alerts and security updates are repository settings, not configured here).
+# Library runtime ranges in pyproject.toml are deliberately wide; Dependabot only proposes PRs, nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions # keeps the SHA-pinned actions in .github/workflows current
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip # pyproject.toml and the root requirements*.txt files
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary # raise a range only when the new release no longer fits it
+    groups:
+      python-dependencies:
+        patterns: ["*"]

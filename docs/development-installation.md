@@ -31,3 +31,30 @@ python tools/verify_packaging.py          # fresh virtual environments: core, da
 repository, runs its tests and CLI commands and asserts that the framework is imported from the environment's
 `site-packages`, that no top-level `app` package exists and that optional packages that were not requested are absent.
 It needs network access for the dependencies.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests targeting `main` and on manual dispatch
+(`workflow_dispatch`). It needs no secrets, uses read-only `contents` permission and never publishes anything.
+
+| Job | What it does |
+| --- | --- |
+| `tests` (Python 3.12, 3.13, 3.14) | `pip install -e ".[dev]"`, `pip check`, byte-compile, then the Docker-free suite `pytest tests -q -rs -p no:cacheprovider`. Each version reports separately (`fail-fast: false`). |
+| `package` (Python 3.14, once) | `python -m build`, `twine check --strict`, `tools/check_dist_license.py` (LICENSE in wheel and sdist, `License-Expression: Apache-2.0`) and `tools/verify_packaging.py`. |
+
+* The PostgreSQL/PgBouncer Docker gate is **not** run in CI. Gate tests are deselected and pytest prints a `NOTICE`
+  line with their count; a green CI run therefore does not cover them. Run `python tools/run_integration_tests.py` locally.
+* No linter or formatter is configured in this repository, so CI runs none. Introducing Ruff would be a separate change
+  (it would require choosing rules and probably reformatting existing code).
+
+Reproduce CI locally (inside the virtual environment):
+
+```bash
+pip install -e ".[dev]" && pip check
+python -m compileall -q src tools tests
+python -m pytest tests -q -rs -p no:cacheprovider
+rm -rf dist && python -m build
+python -m twine check --strict dist/*
+python tools/check_dist_license.py dist
+python tools/verify_packaging.py
+```
