@@ -209,11 +209,16 @@ def framework_extras(modules: Iterable[str], overrides: Mapping[str, str] | None
 
 
 def framework_requirement(version: str, modules: Iterable[str], overrides: Mapping[str, str] | None = None) -> str:
-    """``fastapi-modular-framework[auth,database]>=1.2.0,<2.0.0``: compatible releases of the running major version."""
-    major = int(version.split(".")[0])
+    """``fastapi-modular-framework[auth,database]>=1.2.0,<2.0.0``: compatible releases of the running version.
+
+    From 1.0.0 on that is the running major version; while the framework is 0.x (no stability promise between minors) it is
+    the running minor series (``>=0.1.0,<0.2.0``).
+    """
+    major, minor = (int(part) for part in version.split(".")[:2])
+    upper = f"0.{minor + 1}.0" if major == 0 else f"{major + 1}.0.0"
     extras = framework_extras(modules, overrides)
     suffix = f"[{','.join(extras)}]" if extras else ""
-    return f"{FRAMEWORK_DISTRIBUTION}{suffix}>={version},<{major + 1}.0.0"
+    return f"{FRAMEWORK_DISTRIBUTION}{suffix}>={version},<{upper}"
 
 
 def render_requirements(

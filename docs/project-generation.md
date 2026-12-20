@@ -19,7 +19,7 @@ blog-api/
 ├── tests/               test_health.py (+ test_modules.py)
 ├── manage.py            the framework CLI with this project's settings and providers
 ├── pyproject.toml       project metadata + the framework requirement
-├── requirements.txt     fastapi-modular-framework[<extras>]>=X.Y.Z,<X+1.0.0 + dev tools
+├── requirements.txt     fastapi-modular-framework[<extras>]>=X.Y.Z,<X+1.0.0 (0.x: <0.Y+1.0) + dev tools
 └── .env.example  .gitignore  README.md
 ```
 
@@ -45,5 +45,5 @@ the project settings name their provider factory in `FRAMEWORK_PROVIDER_FACTORY`
 
 ## Compatibility
 
-The generated requirement accepts every release of the framework's major version. Projects must be regenerated or migrated
+The generated requirement accepts every release of the framework's major version (while the framework is 0.x: every release of its minor series, `>=0.1.0,<0.2.0`). Projects must be regenerated or migrated
 by hand when the framework's major version changes (`docs/installation.md`, "Upgrading").

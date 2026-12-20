@@ -1,0 +1,12 @@
+wheel file: fastapi_modular_framework-0.1.0-py3-none-any.whl
+wheel METADATA Version: ['0.1.0']
+wheel dist-info dir: ['fastapi_modular_framework-0.1.0.dist-info']
+wheel _version.py: __version__ = "0.1.0"
+sdist file: fastapi_modular_framework-0.1.0.tar.gz
+sdist PKG-INFO Version: ['0.1.0'] License-Expression: ['Apache-2.0']
+sdist root dir: fastapi_modular_framework-0.1.0/CHANGELOG.md
+sdist entries: total 513 | files 513 | dirs 0 | .log 0
+wheel entries: total 397 | dir entries 0
+security floors in wheel metadata: ["pyjwt<3.0.0,>=2.15.0; extra == 'auth'", "jinja2<4.0.0,>=3.1.6; extra == 'dev'", "pyjwt<3.0.0,>=2.15.0; extra == 'dev'"]
+Apache LICENSE head: Apache License
+literal version strings in src: ['src/fastapi_modular_framework/_version.py:3:__version__ = "0.1.0"', 'src/fastapi_modular_framework/core/config.py:52:APP_VERSION: str = "1.0.0"', 'src/fastapi_modular_framework/cli/templates/project/pyproject.toml.tpl:7:version = "0.1.0"', 'src/fastapi_modular_framework/cli/templates/project/settings.py.tpl:86:APP_VERSION: str = "0.1.0"']

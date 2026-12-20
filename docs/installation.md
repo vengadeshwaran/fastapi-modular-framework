@@ -32,7 +32,7 @@ See `docs/module-extras.md` for every extra. **Installing a package never enable
 
 ```bash
 python -m build                                  # creates dist/*.whl and dist/*.tar.gz
-pip install "dist/fastapi_modular_framework-1.0.0-py3-none-any.whl[database,auth]"
+pip install "dist/fastapi_modular_framework-0.1.0-py3-none-any.whl[database,auth]"
 pip install -r requirements.txt --find-links dist/   # a generated project, resolving the framework from dist/
 ```
 

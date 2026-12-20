@@ -1,0 +1,75 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+..............................................sss....................... [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+............................................................s........... [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+.......................F................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+..............................................................s.sss..... [ 76%]
+........................................................................ [ 79%]
+...........................................................sssss........ [ 81%]
+........................................................................ [ 84%]
+...........................................s............................ [ 87%]
+........................................................................ [ 89%]
+..............................................................s......... [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+..................................................................       [100%]
+=================================== FAILURES ===================================
+____ test_cp8_generator_output_is_unchanged_apart_from_the_migration_paths _____
+
+tmp_path = PosixPath('/tmp/pytest-of-vengadeshwaran-g/pytest-88/test_cp8_generator_output_is_u0')
+
+    def test_cp8_generator_output_is_unchanged_apart_from_the_migration_paths(tmp_path: Path) -> None:
+        core_root, _ = generate_project(tmp_path / "c", modules=None)
+>       assert {p: h for p, h in tree_digests(core_root).items()} == golden("core")
+E       AssertionError: assert {'.env.exampl...a5b930e', ...} == {'.env.exampl...a5b930e', ...}
+E         
+E         Omitting 13 identical items, use -vv to show
+E         Differing items:
+E         {'pyproject.toml': '78afbcb801aced4bebc88d47f0f41d22f9fd2e7a6aa39fa139e6e86cccf6079c'} != {'pyproject.toml': 'c51b3ce61f1bcb4d6339d38fd48c8ba1e69f9147746ec9297e251842d4998c88'}
+E         {'requirements.txt': '565bf6cbe1305d2f75ad82e832268c9e3fcd0872a06ed5220fd022bee8b41c36'} != {'requirements.txt': '1eceaf0a30cc0eb892c3f688454a3612c2da36174dd80b4d42c2d5b7c6b636e1'}
+E         {'README.md': '5c50af844887320c6d46065dc649902decd63c8a676588c66ef9f73c6791c79f'} != {'README.md': '8dcdf286f024b0645e6ef524f40b94d99aaf2e8080c4e9e13a54c2c4e81f18b7'}
+E         Use -v to get more diff
+
+tests/test_phase33_skeleton.py:80: AssertionError
+NOTICE: 56 PostgreSQL/PgBouncer integration tests were NOT run (they need Docker). Run the gate with: python tools/run_integration_tests.py
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cache.py:1111: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_cache.py:1125: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_cache.py:1149: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_phase2_deploy_check.py:150: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_queue.py:794: could not import 'redis': No module named 'redis'
+SKIPPED [1] tests/test_queue.py:834: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_queue.py:848: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_queue.py:861: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1225: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1235: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1247: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1259: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_rate_limiting.py:1272: opt-in: set RATE_LIMIT_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_scheduler.py:1255: set CACHE_TEST_REDIS_HOST/PORT to a throwaway Redis
+SKIPPED [1] tests/test_storage.py:915: opt-in: set STORAGE_TEST_S3=1 and your own throwaway bucket settings
+1 failed, 2714 passed, 15 skipped, 56 deselected in 212.16s (0:03:32)
+done

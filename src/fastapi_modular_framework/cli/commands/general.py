@@ -24,7 +24,7 @@ def show_version() -> None:
         from fastapi_modular_framework.core.config import get_settings
 
         settings = get_settings()
-        console.info(f"{settings.APP_NAME} {settings.APP_VERSION}")
+        console.info(f"Application {settings.APP_NAME} {settings.APP_VERSION} (application version, not the framework version)")
     except Exception:  # noqa: BLE001
         console.info("Application version unavailable (check your environment).")
 

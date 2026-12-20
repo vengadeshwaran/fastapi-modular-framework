@@ -9,7 +9,7 @@ Semantic versioning: `MAJOR.MINOR.PATCH`.
 * **MAJOR:** incompatible changes (public API, settings, provider contract, CLI arguments, schema changes that need manual steps).
 * **MINOR:** compatible features (new modules, commands, settings with defaults). New migrations ship with a minor release.
 * **PATCH:** compatible fixes.
-* **Generated projects** record `fastapi-modular-framework[extras]>=X.Y.Z,<X+1.0.0` in `requirements.txt` and
+* **Generated projects** record `fastapi-modular-framework[extras]>=X.Y.Z,<X+1.0.0` (while the framework is 0.x: `>=0.Y.Z,<0.Y+1.0`, e.g. `>=0.1.0,<0.2.0`) in `requirements.txt` and
   `pyproject.toml`, where `X.Y.Z` is the version of the framework that generated the project.
 * **Public API:** the documented modules (`core.application.create_application`, `core.config.Settings`, `framework.*`,
   the module registry, the module provider contracts, `testing.*`). Names starting with an underscore, and everything

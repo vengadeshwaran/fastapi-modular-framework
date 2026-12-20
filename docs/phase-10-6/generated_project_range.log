@@ -1,0 +1,2 @@
+demo-api/pyproject.toml:11:    "fastapi-modular-framework[auth,cache,database]>=0.1.0,<0.2.0",
+demo-api/requirements.txt:2:fastapi-modular-framework[auth,cache,database]>=0.1.0,<0.2.0

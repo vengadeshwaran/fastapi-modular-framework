@@ -1,0 +1,18 @@
+Metadata-Version: ['2.5']
+Name: ['fastapi-modular-framework']
+Version: ['1.0.0']
+Summary: ['A Laravel-inspired modular framework for FastAPI: service providers, a module registry, CLI, queue, scheduler, notifications, storage and project scaffolding.']
+Author: ['Vengadeshwaran']
+License-Expression: ['Apache-2.0']
+License-File: ['LICENSE']
+Requires-Python: ['>=3.12']
+Description-Content-Type: ['text/markdown']
+Project-URL: ['Homepage, https://github.com/vengadeshwaran/fastapi-modular-framework', 'Repository, https://github.com/vengadeshwaran/fastapi-modular-framework', 'Documentation, https://github.com/vengadeshwaran/fastapi-modular-framework/tree/main/docs', 'Issues, https://github.com/vengadeshwaran/fastapi-modular-framework/issues', 'Changelog, https://github.com/vengadeshwaran/fastapi-modular-framework/blob/main/CHANGELOG.md']
+Classifiers: ['Development Status :: 4 - Beta', 'Framework :: FastAPI', 'Intended Audience :: Developers', 'Programming Language :: Python :: 3', 'Programming Language :: Python :: 3.12', 'Programming Language :: Python :: 3.13', 'Programming Language :: Python :: 3.14']
+Provides-Extra: ['auth', 'cache', 'database', 'dev', 'events', 'fcm', 'notifications', 'queue', 'rate-limiting', 'redis', 's3', 'scheduler', 'storage', 'templates', 'test']
+core Requires-Dist: ['fastapi<1.0.0,>=0.115.0', 'pydantic-settings<3.0.0,>=2.2.0', 'pydantic<3.0.0,>=2.7.0', 'python-dotenv<2.0.0,>=1.0.0', 'rich<16.0.0,>=13.0.0', 'typer<1.0.0,>=0.12.0', 'uvicorn[standard]<1.0.0,>=0.30.0']
+README relative links left in long description: 0
+wheel entries 397 | migrations: 4 | templates: 75 | py.typed: False
+queue/other migrations dirs: ['fastapi_modular_framework/migrations', 'fastapi_modular_framework/migrations/versions', 'fastapi_modular_framework/notifications/migrations', 'fastapi_modular_framework/queue/migrations', 'fastapi_modular_framework/scheduler/migrations']
+unwanted in wheel: []
+sdist entries 513 | logs: 0 | unwanted: []

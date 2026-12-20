@@ -88,16 +88,22 @@ def test_cli_reports_the_framework_version() -> None:
 
     from fastapi_modular_framework.cli.main import create_cli
 
-    assert f"Framework CLI {_version.__version__}" in CliRunner().invoke(create_cli(), ["version"]).output
+    output = CliRunner().invoke(create_cli(), ["version"]).output
+    assert f"Framework CLI {_version.__version__}" in output
+    assert "(application version, not the framework version)" in output  # the second line is the application's own version
 
 
 def test_changelog_records_the_current_version() -> None:
-    assert f"## [{_version.__version__}]" in (ROOT / "CHANGELOG.md").read_text()
+    text = (ROOT / "CHANGELOG.md").read_text()
+    assert f"## [{_version.__version__}]" in text
+    assert "## [1.0.0]" not in text  # an unpublished milestone must not look like a release
 
 
 def test_generated_projects_pin_the_compatible_range() -> None:
-    major = int(_version.__version__.split(".")[0])
-    assert framework_requirement(_version.__version__, ["core"]) == f"fastapi-modular-framework>={_version.__version__},<{major + 1}.0.0"
+    assert _version.__version__ == "0.1.0"  # first public release (owner decision, Phase 10.6)
+    assert framework_requirement(_version.__version__, ["core"]) == "fastapi-modular-framework>=0.1.0,<0.2.0"
+    assert framework_requirement("0.1.0", ["core", "database", "auth"]) == "fastapi-modular-framework[auth,database]>=0.1.0,<0.2.0"
+    assert framework_requirement("0.7.3", ["core"]) == "fastapi-modular-framework>=0.7.3,<0.8.0"
     assert framework_requirement("1.4.2", ["core", "database", "auth"]) == "fastapi-modular-framework[auth,database]>=1.4.2,<2.0.0"
 
 
@@ -336,8 +342,7 @@ def test_generated_pyproject_and_requirements_state_the_same_framework_requireme
     requirements = [l for l in (target / "requirements.txt").read_text().splitlines() if l.startswith("fastapi-modular-framework")]
     project = tomllib.loads((target / "pyproject.toml").read_text())["project"]
     assert requirements == project["dependencies"] and len(requirements) == 1
-    major = _version.__version__.split(".")[0]
-    assert requirements[0].endswith(f">={_version.__version__},<{int(major) + 1}.0.0")
+    assert requirements[0].endswith(">=0.1.0,<0.2.0")
     assert project["name"] == "blog-api" and project["requires-python"] == ">=3.12"
 
 

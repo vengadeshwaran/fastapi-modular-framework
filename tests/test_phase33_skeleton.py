@@ -16,6 +16,7 @@ from fastapi_modular_framework.cli.utils.errors import MigrationError, TemplateE
 from tests.phase33_helpers import MIGRATIONS_FILES, generate_project, golden, strip_skeleton, tree_digests
 from tests.phase32_helpers import SHIM_HEADER, write_project
 
+VERSION_DEPENDENT = {"pyproject.toml", "requirements.txt", "README.md"}  # embed the framework version / compatible range
 PYPROJECT = '[project]\nname = "x"\n\n[tool.fastapi-modular]\npackage = "blog"\n'
 
 
@@ -77,12 +78,14 @@ def test_cp7_no_alembic_ini_and_no_framework_sources(tmp_path: Path) -> None:
 
 def test_cp8_generator_output_is_unchanged_apart_from_the_migration_paths(tmp_path: Path) -> None:
     core_root, _ = generate_project(tmp_path / "c", modules=None)
-    assert {p: h for p, h in tree_digests(core_root).items()} == golden("core")
+    # The golden digests were recorded with the framework at 1.0.0: only the files that embed the framework version / range may differ now.
+    core_now, core_before = tree_digests(core_root), golden("core")
+    assert {p for p in core_before if core_now.get(p) != core_before[p]} <= VERSION_DEPENDENT and set(core_now) == set(core_before)
     for key, modules in (("database", ("database",)), ("database_auth", ("database", "auth"))):
         root, _ = generate_project(tmp_path / key, modules=modules)
         now, before = tree_digests(root), golden(key)
         changed = {p for p in before if now.get(p) != before[p]}
-        assert changed <= {"pyproject.toml", "README.md", "blog/models/__init__.py"}, changed
+        assert changed <= {"pyproject.toml", "README.md", "blog/models/__init__.py"} | VERSION_DEPENDENT, changed
         assert set(now) - set(before) == MIGRATIONS_FILES
 
 

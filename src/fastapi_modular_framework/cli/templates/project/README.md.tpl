@@ -38,7 +38,7 @@ cp .env.example .env
 
 The framework is an installed package (`{{ framework_requirement }}`, see `requirements.txt` and `pyproject.toml`);
 no framework source lives in this project and no path variable is needed. The version range accepts compatible releases
-of major version {{ framework_major }}. To work against a local checkout of the framework use `pip install -e /path/to/framework`
+of framework version {{ framework_version }} (the same major version; while the framework is 0.x, the same minor series). To work against a local checkout of the framework use `pip install -e /path/to/framework`
 instead of the PyPI-style requirement. The packages of the modules you enabled come from the framework's extras
 (for example `[auth,database]`); installing an extra never enables a module, `FRAMEWORK_MODULES` does.
 
