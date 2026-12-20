@@ -1,0 +1,7 @@
+Found 4 known vulnerabilities in 2 packages
+Name          Version ID              Fix Versions
+------------- ------- --------------- ------------
+pytest        8.0.0   PYSEC-2026-1845 9.0.3
+pytest        8.0.0   PYSEC-2026-1845 9.0.3
+python-dotenv 1.0.0   PYSEC-2026-2270 1.2.2
+python-dotenv 1.0.0   PYSEC-2026-2270 1.2.2

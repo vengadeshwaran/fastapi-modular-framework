@@ -1,0 +1,6 @@
+Checking dist/fastapi_modular_framework-1.0.0-py3-none-any.whl: PASSED
+Checking dist/fastapi_modular_framework-1.0.0.tar.gz: PASSED
+ok  fastapi_modular_framework-1.0.0-py3-none-any.whl: LICENSE + License-Expression Apache-2.0
+ok  fastapi_modular_framework-1.0.0.tar.gz: LICENSE + License-Expression Apache-2.0
+yaml ok .github/workflows/ci.yml
+yaml ok .github/dependabot.yml

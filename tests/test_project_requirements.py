@@ -186,7 +186,7 @@ def test_auth_requirements_include_the_database_ones(tmp_path: Path) -> None:
     runtime = requirements_of(tmp_path, ["auth"])
     extra = names_of(runtime) - names_of(list(CORE_REQUIREMENTS))
     assert extra == {"sqlalchemy", "alembic", "psycopg", "argon2-cffi", "pyjwt", "email-validator"}
-    assert "PyJWT>=2.8.0,<3.0.0" in runtime and "argon2-cffi>=23.1.0,<26.0.0" in runtime
+    assert "PyJWT>=2.15.0,<3.0.0" in runtime and "argon2-cffi>=23.1.0,<26.0.0" in runtime
 
 
 def test_scheduler_requirements(tmp_path: Path) -> None:

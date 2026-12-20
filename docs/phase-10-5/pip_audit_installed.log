@@ -1,0 +1,25 @@
+== /tmp/full-venv
+Found 12 known vulnerabilities in 1 package
+Name Version ID              Fix Versions
+---- ------- --------------- ------------
+pip  25.1.1  PYSEC-2026-1795 25.3
+pip  25.1.1  PYSEC-2026-1796 26.0
+pip  25.1.1  PYSEC-2026-2875 26.1
+pip  25.1.1  PYSEC-2026-2876 26.1
+pip  25.1.1  PYSEC-2026-196  26.1.2
+pip  25.1.1  PYSEC-2026-1795 25.3
+pip  25.1.1  PYSEC-2026-1796 26.0
+pip  25.1.1  PYSEC-2026-196  26.1.2
+pip  25.1.1  PYSEC-2026-2875 26.1
+pip  25.1.1  PYSEC-2026-2876 26.1
+pip  25.1.1  PYSEC-2026-3721 26.2
+pip  25.1.1  PYSEC-2026-3721 26.2.0
+
+Name                      Skip Reason
+------------------------- ----------------------------------------------------------------------------------------
+fastapi-modular-framework Dependency not found on PyPI and could not be audited: fastapi-modular-framework (1.0.0)
+== venv
+No known vulnerabilities found
+Name                      Skip Reason
+------------------------- ----------------------------------------------------------------------------------------
+fastapi-modular-framework Dependency not found on PyPI and could not be audited: fastapi-modular-framework (1.0.0)

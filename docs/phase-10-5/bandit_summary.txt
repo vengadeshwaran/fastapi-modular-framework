@@ -1,0 +1,24 @@
+bandit 1.9.4 -r src (23398 LOC)
+src/fastapi_modular_framework/cli/services/migration_scopes.py:97:B101:LOW/HIGH
+src/fastapi_modular_framework/cli/services/migration_validation.py:313:B608:MEDIUM/LOW
+src/fastapi_modular_framework/cli/services/migration_validation.py:348:B101:LOW/HIGH
+src/fastapi_modular_framework/cli/services/revision_graph.py:140:B101:LOW/HIGH
+src/fastapi_modular_framework/core/security.py:21:B105:LOW/MEDIUM
+src/fastapi_modular_framework/core/security.py:22:B105:LOW/MEDIUM
+src/fastapi_modular_framework/events/registry.py:111:B101:LOW/HIGH
+src/fastapi_modular_framework/framework/exception_handlers.py:124:B101:LOW/HIGH
+src/fastapi_modular_framework/framework/exception_handlers.py:137:B101:LOW/HIGH
+src/fastapi_modular_framework/framework/exception_handlers.py:160:B101:LOW/HIGH
+src/fastapi_modular_framework/notifications/drivers/fcm.py:107:B110:LOW/HIGH
+src/fastapi_modular_framework/notifications/registry.py:100:B110:LOW/HIGH
+src/fastapi_modular_framework/queue/drivers/database.py:169:B101:LOW/HIGH
+src/fastapi_modular_framework/queue/retry.py:36:B101:LOW/HIGH
+src/fastapi_modular_framework/queue/worker.py:154:B101:LOW/HIGH
+src/fastapi_modular_framework/rate_limiting/drivers/redis.py:36:B105:LOW/MEDIUM
+src/fastapi_modular_framework/rate_limiting/drivers/redis.py:90:B324:HIGH/HIGH
+src/fastapi_modular_framework/rate_limiting/drivers/redis.py:240:B110:LOW/HIGH
+src/fastapi_modular_framework/scheduler/drivers/redis.py:142:B110:LOW/HIGH
+src/fastapi_modular_framework/services/auth_service.py:132:B106:LOW/MEDIUM
+src/fastapi_modular_framework/storage/registry.py:67:B110:LOW/HIGH
+src/fastapi_modular_framework/testing/authentication.py:32:B105:LOW/MEDIUM
+src/fastapi_modular_framework/testing/fakes/rate_limiter.py:86:B101:LOW/HIGH

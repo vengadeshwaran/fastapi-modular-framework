@@ -1,0 +1,300 @@
+
+== core: pip install 'fastapi-modular-framework[]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-core/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is NOT installed
+  ok    alembic is NOT installed
+  ok    psycopg is NOT installed
+  ok    jwt is NOT installed
+  ok    argon2 is NOT installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    cronsim is NOT installed
+  ok    jinja2 is NOT installed
+  ok    firebase_admin is NOT installed
+  ok    email_validator is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (4 passed in 0.18s)
+  ok    manage.py list
+  ok    manage.py version
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    no app/ directory was generated
+
+== database-auth: pip install 'fastapi-modular-framework[database,auth]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-database-auth/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is installed
+  ok    alembic is installed
+  ok    psycopg is installed
+  ok    jwt is installed
+  ok    argon2 is installed
+  ok    email_validator is installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    cronsim is NOT installed
+  ok    firebase_admin is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (6 passed in 0.34s)
+  ok    bundled migrations apply (migrate)
+  ok    manage.py list
+  ok    manage.py migrate:status
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    manage.py make:crud writes sample/api/routes/orders.py
+  ok    sample/api/routes/orders.py does not import 'app'
+  ok    sample/api/routes/orders.py compiles
+  ok    no app/ directory was generated
+  ok    the generated CRUD module imports against the installed framework
+
+== project-migrations: pip install 'fastapi-modular-framework[database,auth]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-project-migrations/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is installed
+  ok    alembic is installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    cronsim is NOT installed
+  ok    firebase_admin is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (6 passed in 0.33s)
+  ok    bundled migrations apply (migrate)
+  ok    manage.py list
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    manage.py make:crud writes sample/api/routes/orders.py
+  ok    sample/api/routes/orders.py does not import 'app'
+  ok    sample/api/routes/orders.py compiles
+  ok    no app/ directory was generated
+  ok    the generated CRUD module imports against the installed framework
+
+-- project migrations (installed wheel, fresh SQLite)
+  ok    create:project (database,auth) writes the skeleton
+  ok    pyproject.toml carries the migrations table
+  ok    manage.py migrate --scope framework
+  ok    manage.py make:model Post
+  ok    manage.py make:migration create_posts
+  ok    manage.py migrate
+  ok    manage.py migrate:status
+  ok    manage.py migrate:history
+  ok    framework and project tables exist with independent version tables
+  ok    exactly one project revision was generated
+  ok    no revision was written into site-packages
+  ok    migrate:check --offline --json passes on a clean project
+  ok    migrate:check --models passes at head (no pending autogenerate operations)
+  ok    migrate:check left the database byte-identical
+  ok    migrate:check exits 1 for a revision that alters a framework table
+  ok    migrate:check passes again after removing it
+  ok    health runs with both scopes
+  ok    rollback --yes defaults to the project scope
+  ok    migrate re-applies the project revision
+  ok    rollback --scope all is a usage error (exit 2)
+  ok    a framework rollback across the irreversible revision is refused before any change
+  ok    framework rollback is blocked in production and changes nothing
+  ok    migrate:reset --scope project --yes resets the project only
+  ok    migrate:status --json works
+  ok    a pre-3.3 project initialises on its first make:migration
+  ok    the site-packages tree is unchanged after all commands
+
+== cache: pip install 'fastapi-modular-framework[cache]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-cache/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is NOT installed
+  ok    alembic is NOT installed
+  ok    psycopg is NOT installed
+  ok    jwt is NOT installed
+  ok    argon2 is NOT installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    cronsim is NOT installed
+  ok    jinja2 is NOT installed
+  ok    firebase_admin is NOT installed
+  ok    email_validator is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (6 passed in 0.19s)
+  ok    manage.py list
+  ok    manage.py cache:check
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    no app/ directory was generated
+
+== scheduler: pip install 'fastapi-modular-framework[scheduler]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-scheduler/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is installed
+  ok    alembic is installed
+  ok    cronsim is installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    jwt is NOT installed
+  ok    argon2 is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (6 passed in 0.31s)
+  ok    bundled migrations apply (migrate)
+  ok    manage.py queue:check
+  ok    manage.py schedule:list
+  ok    manage.py schedule:run
+  ok    manage.py queue:work --once
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    manage.py make:crud writes sample/api/routes/orders.py
+  ok    sample/api/routes/orders.py does not import 'app'
+  ok    sample/api/routes/orders.py compiles
+  ok    no app/ directory was generated
+  ok    the generated CRUD module imports against the installed framework
+
+== storage: pip install 'fastapi-modular-framework[storage]'
+  ok    wheel installs
+  ok    imported from the virtual environment (/tmp/framework-packaging-0njvfa1c/venv-storage/lib/python3.14/site-packages/fastapi_modular_framework/__init__.py)
+  ok    no top-level 'app' package exists
+  ok    sqlalchemy is NOT installed
+  ok    alembic is NOT installed
+  ok    psycopg is NOT installed
+  ok    jwt is NOT installed
+  ok    argon2 is NOT installed
+  ok    redis is NOT installed
+  ok    boto3 is NOT installed
+  ok    cronsim is NOT installed
+  ok    jinja2 is NOT installed
+  ok    firebase_admin is NOT installed
+  ok    email_validator is NOT installed
+  ok    fastapi-modular version works
+  ok    create:project works from the installed package
+  ok    no framework source and no framework.py in the project
+  ok    no FRAMEWORK_PATH in .env.example
+  ok    project migration skeleton exists exactly for database projects (core-only: no migrations/)
+  ok    a core-only project has no migrations/ directory
+  ok    project requirements install (framework found next to the wheel)
+  ok    the generated project's own tests pass (6 passed in 0.18s)
+  ok    manage.py list
+  ok    manage.py storage:check
+  ok    manage.py health is HEALTHY (no app/ directory needed)
+  ok    health: dependencies and project structure checks pass
+  ok    health: database is checked only when the database module is active
+  ok    health: project root found from the package layout
+  ok    manage.py make:model writes sample/models/product.py
+  ok    sample/models/product.py does not import 'app'
+  ok    sample/models/product.py compiles
+  ok    manage.py make:controller writes sample/controllers/product_controller.py
+  ok    sample/controllers/product_controller.py does not import 'app'
+  ok    sample/controllers/product_controller.py compiles
+  ok    manage.py make:service writes sample/services/product_service.py
+  ok    sample/services/product_service.py does not import 'app'
+  ok    sample/services/product_service.py compiles
+  ok    manage.py make:repository writes sample/repositories/product_repository.py
+  ok    sample/repositories/product_repository.py does not import 'app'
+  ok    sample/repositories/product_repository.py compiles
+  ok    no app/ directory was generated
+
+Summary:
+  core           PASS
+  database-auth  PASS
+  project-migrations PASS
+  cache          PASS
+  scheduler      PASS
+  storage        PASS

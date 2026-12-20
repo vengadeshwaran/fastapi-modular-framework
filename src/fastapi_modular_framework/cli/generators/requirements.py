@@ -37,12 +37,12 @@ DISTRIBUTIONS: Mapping[str, str] = {
     "alembic": "alembic>=1.13.0,<2.0.0",
     "psycopg": "psycopg[binary]>=3.1.0,<4.0.0",
     "argon2-cffi": "argon2-cffi>=23.1.0,<26.0.0",
-    "pyjwt": "PyJWT>=2.8.0,<3.0.0",
+    "pyjwt": "PyJWT>=2.15.0,<3.0.0",
     "email-validator": "email-validator>=2.1.0,<3.0.0",
     "cronsim": "cronsim>=2.5,<3.0",
     "redis": "redis>=5.0.0,<8.0.0",
     "boto3": "boto3>=1.34.0,<2.0.0",
-    "jinja2": "Jinja2>=3.1.0,<4.0.0",
+    "jinja2": "Jinja2>=3.1.6,<4.0.0",
     "firebase-admin": "firebase-admin>=6.5.0,<8.0.0",
 }
 
