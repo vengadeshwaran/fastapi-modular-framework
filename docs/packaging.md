@@ -8,7 +8,7 @@
 | Build backend | Hatchling: pure Python, src layout and package data without `MANIFEST.in` rules, dynamic version from one file |
 | Python | `>=3.12` (the code parses under 3.12; the suite is executed on 3.14 only) |
 | Console script | `fastapi-modular = fastapi_modular_framework.cli.main:main` (`manage.py` calls the same `main`) |
-| License | not declared yet: the license is the owner's decision (no `LICENSE` file was invented) |
+| License | Apache-2.0 (`license = "Apache-2.0"` and `license-files = ["LICENSE"]` in `pyproject.toml`, PEP 639; requires `hatchling>=1.27.0`; `LICENSE` is in the wheel's `dist-info/licenses/` and in the sdist) |
 
 ## Package contents
 

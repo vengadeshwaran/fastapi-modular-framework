@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "FastAPI Modular Framework contributors" }]
+authors = [{ name = "Vengadeshwaran" }]
 keywords = ["fastapi", "framework", "modular", "service-provider", "cli"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -65,6 +65,13 @@ dev = [
     "twine>=5.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/vengadeshwaran/fastapi-modular-framework"
+Repository = "https://github.com/vengadeshwaran/fastapi-modular-framework"
+Documentation = "https://github.com/vengadeshwaran/fastapi-modular-framework/tree/main/docs"
+Issues = "https://github.com/vengadeshwaran/fastapi-modular-framework/issues"
+Changelog = "https://github.com/vengadeshwaran/fastapi-modular-framework/blob/main/CHANGELOG.md"
+
 [project.scripts]
 fastapi-modular = "fastapi_modular_framework.cli.main:main"
 
@@ -76,3 +83,6 @@ packages = ["src/fastapi_modular_framework"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/tests", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/pyproject.toml"]
+# Historical phase evidence (logs, build/prep outputs, audit artefacts) stays in the repository but is not shipped to users.
+# docs/phase-3-5/revision_hashes_before.txt is kept because tests/test_phase35_cli.py reads it.
+exclude = ["*.log", "/docs/phase-10-*", "/docs/phase-3-*/final", "/docs/phase-3-*/prep"]

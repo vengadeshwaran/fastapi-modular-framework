@@ -1,0 +1,11 @@
+wheel: dist/fastapi_modular_framework-1.0.0-py3-none-any.whl entries 397
+wheel license files: ['fastapi_modular_framework-1.0.0.dist-info/licenses/LICENSE']
+METADATA: ['Metadata-Version: 2.5', 'Name: fastapi-modular-framework', 'Version: 1.0.0', 'License-Expression: Apache-2.0', 'License-File: LICENSE', 'Requires-Python: >=3.12']
+wheel LICENSE == repo LICENSE: True
+wheel README embedded == repo README: True
+wheel bad entries: []
+sdist: dist/fastapi_modular_framework-1.0.0.tar.gz entries 601
+sdist root files: ['.gitignore', 'CHANGELOG.md', 'LICENSE', 'PKG-INFO', 'README.md', 'pyproject.toml']
+sdist LICENSE: ['fastapi_modular_framework-1.0.0/LICENSE'] identical: True
+sdist PKG-INFO: ['Metadata-Version: 2.5', 'License-Expression: Apache-2.0', 'License-File: LICENSE']
+sdist unexpected: []
